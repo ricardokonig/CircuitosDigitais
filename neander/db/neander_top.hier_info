@@ -1,0 +1,2033 @@
+|neander_top
+clk => clk.IN1
+rst_n => rst_n.IN8
+btn_step_n => btn_step_n.IN1
+modo_run => modo_run.IN1
+led_n <= flag_n.DB_MAX_OUTPUT_PORT_TYPE
+led_z <= flag_z.DB_MAX_OUTPUT_PORT_TYPE
+led_hlt <= g_hlt.DB_MAX_OUTPUT_PORT_TYPE
+hex0[0] <= bcd_7seg:disp_ac_baixo.seg
+hex0[1] <= bcd_7seg:disp_ac_baixo.seg
+hex0[2] <= bcd_7seg:disp_ac_baixo.seg
+hex0[3] <= bcd_7seg:disp_ac_baixo.seg
+hex0[4] <= bcd_7seg:disp_ac_baixo.seg
+hex0[5] <= bcd_7seg:disp_ac_baixo.seg
+hex0[6] <= bcd_7seg:disp_ac_baixo.seg
+hex1[0] <= bcd_7seg:disp_ac_alto.seg
+hex1[1] <= bcd_7seg:disp_ac_alto.seg
+hex1[2] <= bcd_7seg:disp_ac_alto.seg
+hex1[3] <= bcd_7seg:disp_ac_alto.seg
+hex1[4] <= bcd_7seg:disp_ac_alto.seg
+hex1[5] <= bcd_7seg:disp_ac_alto.seg
+hex1[6] <= bcd_7seg:disp_ac_alto.seg
+hex2[0] <= bcd_7seg:disp_pc_baixo.seg
+hex2[1] <= bcd_7seg:disp_pc_baixo.seg
+hex2[2] <= bcd_7seg:disp_pc_baixo.seg
+hex2[3] <= bcd_7seg:disp_pc_baixo.seg
+hex2[4] <= bcd_7seg:disp_pc_baixo.seg
+hex2[5] <= bcd_7seg:disp_pc_baixo.seg
+hex2[6] <= bcd_7seg:disp_pc_baixo.seg
+hex3[0] <= bcd_7seg:disp_pc_alto.seg
+hex3[1] <= bcd_7seg:disp_pc_alto.seg
+hex3[2] <= bcd_7seg:disp_pc_alto.seg
+hex3[3] <= bcd_7seg:disp_pc_alto.seg
+hex3[4] <= bcd_7seg:disp_pc_alto.seg
+hex3[5] <= bcd_7seg:disp_pc_alto.seg
+hex3[6] <= bcd_7seg:disp_pc_alto.seg
+
+
+|neander_top|divisor_clock:u_divisor
+clk_50MHz => clk_50MHz.IN1
+rst_n => rst_n.IN3
+clk_2Hz <= div_8stages:b3.clk_out
+
+
+|neander_top|divisor_clock:u_divisor|div_8stages:b1
+clk_in => clk_in.IN1
+rst_n => rst_n.IN8
+clk_out <= div_stage:s7.clk_out
+
+
+|neander_top|divisor_clock:u_divisor|div_8stages:b1|div_stage:s0
+clk_in => clk_in.IN1
+rst_n => rst_n.IN1
+clk_out <= ffd:u_ff.q
+
+
+|neander_top|divisor_clock:u_divisor|div_8stages:b1|div_stage:s0|ffd:u_ff
+clk => q~reg0.CLK
+rst_n => q~reg0.ACLR
+d => q~reg0.DATAIN
+q <= q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|neander_top|divisor_clock:u_divisor|div_8stages:b1|div_stage:s1
+clk_in => clk_in.IN1
+rst_n => rst_n.IN1
+clk_out <= ffd:u_ff.q
+
+
+|neander_top|divisor_clock:u_divisor|div_8stages:b1|div_stage:s1|ffd:u_ff
+clk => q~reg0.CLK
+rst_n => q~reg0.ACLR
+d => q~reg0.DATAIN
+q <= q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|neander_top|divisor_clock:u_divisor|div_8stages:b1|div_stage:s2
+clk_in => clk_in.IN1
+rst_n => rst_n.IN1
+clk_out <= ffd:u_ff.q
+
+
+|neander_top|divisor_clock:u_divisor|div_8stages:b1|div_stage:s2|ffd:u_ff
+clk => q~reg0.CLK
+rst_n => q~reg0.ACLR
+d => q~reg0.DATAIN
+q <= q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|neander_top|divisor_clock:u_divisor|div_8stages:b1|div_stage:s3
+clk_in => clk_in.IN1
+rst_n => rst_n.IN1
+clk_out <= ffd:u_ff.q
+
+
+|neander_top|divisor_clock:u_divisor|div_8stages:b1|div_stage:s3|ffd:u_ff
+clk => q~reg0.CLK
+rst_n => q~reg0.ACLR
+d => q~reg0.DATAIN
+q <= q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|neander_top|divisor_clock:u_divisor|div_8stages:b1|div_stage:s4
+clk_in => clk_in.IN1
+rst_n => rst_n.IN1
+clk_out <= ffd:u_ff.q
+
+
+|neander_top|divisor_clock:u_divisor|div_8stages:b1|div_stage:s4|ffd:u_ff
+clk => q~reg0.CLK
+rst_n => q~reg0.ACLR
+d => q~reg0.DATAIN
+q <= q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|neander_top|divisor_clock:u_divisor|div_8stages:b1|div_stage:s5
+clk_in => clk_in.IN1
+rst_n => rst_n.IN1
+clk_out <= ffd:u_ff.q
+
+
+|neander_top|divisor_clock:u_divisor|div_8stages:b1|div_stage:s5|ffd:u_ff
+clk => q~reg0.CLK
+rst_n => q~reg0.ACLR
+d => q~reg0.DATAIN
+q <= q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|neander_top|divisor_clock:u_divisor|div_8stages:b1|div_stage:s6
+clk_in => clk_in.IN1
+rst_n => rst_n.IN1
+clk_out <= ffd:u_ff.q
+
+
+|neander_top|divisor_clock:u_divisor|div_8stages:b1|div_stage:s6|ffd:u_ff
+clk => q~reg0.CLK
+rst_n => q~reg0.ACLR
+d => q~reg0.DATAIN
+q <= q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|neander_top|divisor_clock:u_divisor|div_8stages:b1|div_stage:s7
+clk_in => clk_in.IN1
+rst_n => rst_n.IN1
+clk_out <= ffd:u_ff.q
+
+
+|neander_top|divisor_clock:u_divisor|div_8stages:b1|div_stage:s7|ffd:u_ff
+clk => q~reg0.CLK
+rst_n => q~reg0.ACLR
+d => q~reg0.DATAIN
+q <= q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|neander_top|divisor_clock:u_divisor|div_8stages:b2
+clk_in => clk_in.IN1
+rst_n => rst_n.IN8
+clk_out <= div_stage:s7.clk_out
+
+
+|neander_top|divisor_clock:u_divisor|div_8stages:b2|div_stage:s0
+clk_in => clk_in.IN1
+rst_n => rst_n.IN1
+clk_out <= ffd:u_ff.q
+
+
+|neander_top|divisor_clock:u_divisor|div_8stages:b2|div_stage:s0|ffd:u_ff
+clk => q~reg0.CLK
+rst_n => q~reg0.ACLR
+d => q~reg0.DATAIN
+q <= q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|neander_top|divisor_clock:u_divisor|div_8stages:b2|div_stage:s1
+clk_in => clk_in.IN1
+rst_n => rst_n.IN1
+clk_out <= ffd:u_ff.q
+
+
+|neander_top|divisor_clock:u_divisor|div_8stages:b2|div_stage:s1|ffd:u_ff
+clk => q~reg0.CLK
+rst_n => q~reg0.ACLR
+d => q~reg0.DATAIN
+q <= q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|neander_top|divisor_clock:u_divisor|div_8stages:b2|div_stage:s2
+clk_in => clk_in.IN1
+rst_n => rst_n.IN1
+clk_out <= ffd:u_ff.q
+
+
+|neander_top|divisor_clock:u_divisor|div_8stages:b2|div_stage:s2|ffd:u_ff
+clk => q~reg0.CLK
+rst_n => q~reg0.ACLR
+d => q~reg0.DATAIN
+q <= q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|neander_top|divisor_clock:u_divisor|div_8stages:b2|div_stage:s3
+clk_in => clk_in.IN1
+rst_n => rst_n.IN1
+clk_out <= ffd:u_ff.q
+
+
+|neander_top|divisor_clock:u_divisor|div_8stages:b2|div_stage:s3|ffd:u_ff
+clk => q~reg0.CLK
+rst_n => q~reg0.ACLR
+d => q~reg0.DATAIN
+q <= q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|neander_top|divisor_clock:u_divisor|div_8stages:b2|div_stage:s4
+clk_in => clk_in.IN1
+rst_n => rst_n.IN1
+clk_out <= ffd:u_ff.q
+
+
+|neander_top|divisor_clock:u_divisor|div_8stages:b2|div_stage:s4|ffd:u_ff
+clk => q~reg0.CLK
+rst_n => q~reg0.ACLR
+d => q~reg0.DATAIN
+q <= q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|neander_top|divisor_clock:u_divisor|div_8stages:b2|div_stage:s5
+clk_in => clk_in.IN1
+rst_n => rst_n.IN1
+clk_out <= ffd:u_ff.q
+
+
+|neander_top|divisor_clock:u_divisor|div_8stages:b2|div_stage:s5|ffd:u_ff
+clk => q~reg0.CLK
+rst_n => q~reg0.ACLR
+d => q~reg0.DATAIN
+q <= q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|neander_top|divisor_clock:u_divisor|div_8stages:b2|div_stage:s6
+clk_in => clk_in.IN1
+rst_n => rst_n.IN1
+clk_out <= ffd:u_ff.q
+
+
+|neander_top|divisor_clock:u_divisor|div_8stages:b2|div_stage:s6|ffd:u_ff
+clk => q~reg0.CLK
+rst_n => q~reg0.ACLR
+d => q~reg0.DATAIN
+q <= q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|neander_top|divisor_clock:u_divisor|div_8stages:b2|div_stage:s7
+clk_in => clk_in.IN1
+rst_n => rst_n.IN1
+clk_out <= ffd:u_ff.q
+
+
+|neander_top|divisor_clock:u_divisor|div_8stages:b2|div_stage:s7|ffd:u_ff
+clk => q~reg0.CLK
+rst_n => q~reg0.ACLR
+d => q~reg0.DATAIN
+q <= q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|neander_top|divisor_clock:u_divisor|div_8stages:b3
+clk_in => clk_in.IN1
+rst_n => rst_n.IN8
+clk_out <= div_stage:s7.clk_out
+
+
+|neander_top|divisor_clock:u_divisor|div_8stages:b3|div_stage:s0
+clk_in => clk_in.IN1
+rst_n => rst_n.IN1
+clk_out <= ffd:u_ff.q
+
+
+|neander_top|divisor_clock:u_divisor|div_8stages:b3|div_stage:s0|ffd:u_ff
+clk => q~reg0.CLK
+rst_n => q~reg0.ACLR
+d => q~reg0.DATAIN
+q <= q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|neander_top|divisor_clock:u_divisor|div_8stages:b3|div_stage:s1
+clk_in => clk_in.IN1
+rst_n => rst_n.IN1
+clk_out <= ffd:u_ff.q
+
+
+|neander_top|divisor_clock:u_divisor|div_8stages:b3|div_stage:s1|ffd:u_ff
+clk => q~reg0.CLK
+rst_n => q~reg0.ACLR
+d => q~reg0.DATAIN
+q <= q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|neander_top|divisor_clock:u_divisor|div_8stages:b3|div_stage:s2
+clk_in => clk_in.IN1
+rst_n => rst_n.IN1
+clk_out <= ffd:u_ff.q
+
+
+|neander_top|divisor_clock:u_divisor|div_8stages:b3|div_stage:s2|ffd:u_ff
+clk => q~reg0.CLK
+rst_n => q~reg0.ACLR
+d => q~reg0.DATAIN
+q <= q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|neander_top|divisor_clock:u_divisor|div_8stages:b3|div_stage:s3
+clk_in => clk_in.IN1
+rst_n => rst_n.IN1
+clk_out <= ffd:u_ff.q
+
+
+|neander_top|divisor_clock:u_divisor|div_8stages:b3|div_stage:s3|ffd:u_ff
+clk => q~reg0.CLK
+rst_n => q~reg0.ACLR
+d => q~reg0.DATAIN
+q <= q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|neander_top|divisor_clock:u_divisor|div_8stages:b3|div_stage:s4
+clk_in => clk_in.IN1
+rst_n => rst_n.IN1
+clk_out <= ffd:u_ff.q
+
+
+|neander_top|divisor_clock:u_divisor|div_8stages:b3|div_stage:s4|ffd:u_ff
+clk => q~reg0.CLK
+rst_n => q~reg0.ACLR
+d => q~reg0.DATAIN
+q <= q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|neander_top|divisor_clock:u_divisor|div_8stages:b3|div_stage:s5
+clk_in => clk_in.IN1
+rst_n => rst_n.IN1
+clk_out <= ffd:u_ff.q
+
+
+|neander_top|divisor_clock:u_divisor|div_8stages:b3|div_stage:s5|ffd:u_ff
+clk => q~reg0.CLK
+rst_n => q~reg0.ACLR
+d => q~reg0.DATAIN
+q <= q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|neander_top|divisor_clock:u_divisor|div_8stages:b3|div_stage:s6
+clk_in => clk_in.IN1
+rst_n => rst_n.IN1
+clk_out <= ffd:u_ff.q
+
+
+|neander_top|divisor_clock:u_divisor|div_8stages:b3|div_stage:s6|ffd:u_ff
+clk => q~reg0.CLK
+rst_n => q~reg0.ACLR
+d => q~reg0.DATAIN
+q <= q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|neander_top|divisor_clock:u_divisor|div_8stages:b3|div_stage:s7
+clk_in => clk_in.IN1
+rst_n => rst_n.IN1
+clk_out <= ffd:u_ff.q
+
+
+|neander_top|divisor_clock:u_divisor|div_8stages:b3|div_stage:s7|ffd:u_ff
+clk => q~reg0.CLK
+rst_n => q~reg0.ACLR
+d => q~reg0.DATAIN
+q <= q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|neander_top|run_step_mode:u_run_step
+clk_auto => u_and_run.IN0
+btn_step_n => u_and_step.IN0
+modo_run => u_and_run.IN1
+modo_run => u_and_step.IN1
+clk_out <= u_or_out.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|neander_top|controle_top:u_controle
+clk => clk.IN1
+rst_n => rst_n.IN1
+opcode[0] => opcode[0].IN1
+opcode[1] => opcode[1].IN1
+opcode[2] => opcode[2].IN1
+opcode[3] => opcode[3].IN1
+flag_n => flag_n.IN1
+flag_z => flag_z.IN1
+cargaPC <= unidade_controle:u_uc.cargaPC
+incrementaPC <= unidade_controle:u_uc.incrementaPC
+sel <= unidade_controle:u_uc.sel
+cargaREM <= unidade_controle:u_uc.cargaREM
+read <= unidade_controle:u_uc.read
+write <= unidade_controle:u_uc.write
+cargaRDM <= unidade_controle:u_uc.cargaRDM
+cargaAC <= unidade_controle:u_uc.cargaAC
+cargaNZ <= unidade_controle:u_uc.cargaNZ
+cargaRI <= unidade_controle:u_uc.cargaRI
+goto_t0 <= goto_t0.DB_MAX_OUTPUT_PORT_TYPE
+selUAL[0] <= codificador_ula:u_cod_ula.selUAL
+selUAL[1] <= codificador_ula:u_cod_ula.selUAL
+selUAL[2] <= codificador_ula:u_cod_ula.selUAL
+estado_t[0] <= t0.DB_MAX_OUTPUT_PORT_TYPE
+estado_t[1] <= t1.DB_MAX_OUTPUT_PORT_TYPE
+estado_t[2] <= t2.DB_MAX_OUTPUT_PORT_TYPE
+estado_t[3] <= t3.DB_MAX_OUTPUT_PORT_TYPE
+estado_t[4] <= t4.DB_MAX_OUTPUT_PORT_TYPE
+estado_t[5] <= t5.DB_MAX_OUTPUT_PORT_TYPE
+estado_t[6] <= t6.DB_MAX_OUTPUT_PORT_TYPE
+estado_t[7] <= t7.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|neander_top|controle_top:u_controle|temporizador:u_temp
+clk => clk.IN7
+rst_n => rst_n.IN7
+goto_t0 => g_ord0.IN1
+goto_t0 => g_enshift.IN0
+hlt => comb.OUTPUTSELECT
+hlt => comb.OUTPUTSELECT
+hlt => comb.OUTPUTSELECT
+hlt => comb.OUTPUTSELECT
+hlt => comb.OUTPUTSELECT
+hlt => comb.OUTPUTSELECT
+hlt => comb.OUTPUTSELECT
+hlt => g_and0.IN1
+hlt => g_enshift.IN1
+hlt => reg_t0.ENA
+t0 <= reg_t0.DB_MAX_OUTPUT_PORT_TYPE
+t1 <= ffd:ff1.q
+t2 <= ffd:ff2.q
+t3 <= ffd:ff3.q
+t4 <= ffd:ff4.q
+t5 <= ffd:ff5.q
+t6 <= ffd:ff6.q
+t7 <= ffd:ff7.q
+
+
+|neander_top|controle_top:u_controle|temporizador:u_temp|ffd:ff1
+clk => q~reg0.CLK
+rst_n => q~reg0.ACLR
+d => q~reg0.DATAIN
+q <= q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|neander_top|controle_top:u_controle|temporizador:u_temp|ffd:ff2
+clk => q~reg0.CLK
+rst_n => q~reg0.ACLR
+d => q~reg0.DATAIN
+q <= q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|neander_top|controle_top:u_controle|temporizador:u_temp|ffd:ff3
+clk => q~reg0.CLK
+rst_n => q~reg0.ACLR
+d => q~reg0.DATAIN
+q <= q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|neander_top|controle_top:u_controle|temporizador:u_temp|ffd:ff4
+clk => q~reg0.CLK
+rst_n => q~reg0.ACLR
+d => q~reg0.DATAIN
+q <= q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|neander_top|controle_top:u_controle|temporizador:u_temp|ffd:ff5
+clk => q~reg0.CLK
+rst_n => q~reg0.ACLR
+d => q~reg0.DATAIN
+q <= q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|neander_top|controle_top:u_controle|temporizador:u_temp|ffd:ff6
+clk => q~reg0.CLK
+rst_n => q~reg0.ACLR
+d => q~reg0.DATAIN
+q <= q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|neander_top|controle_top:u_controle|temporizador:u_temp|ffd:ff7
+clk => q~reg0.CLK
+rst_n => q~reg0.ACLR
+d => q~reg0.DATAIN
+q <= q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|neander_top|controle_top:u_controle|decod_inst:u_decod
+op[0] => a_sta.IN0
+op[0] => a_add.IN0
+op[0] => a_and.IN0
+op[0] => a_jn.IN0
+op[0] => a_hlt.IN0
+op[0] => a_nop.IN0
+op[0] => a_lda.IN0
+op[0] => a_or.IN0
+op[0] => a_not.IN0
+op[0] => a_jmp.IN0
+op[0] => a_jz.IN0
+op[1] => a_lda.IN1
+op[1] => a_add.IN1
+op[1] => a_not.IN1
+op[1] => a_jz.IN1
+op[1] => a_hlt.IN1
+op[1] => a_nop.IN1
+op[1] => a_sta.IN1
+op[1] => a_or.IN1
+op[1] => a_and.IN1
+op[1] => a_jmp.IN1
+op[1] => a_jn.IN1
+op[2] => a_or.IN2
+op[2] => a_and.IN2
+op[2] => a_not.IN2
+op[2] => a_hlt.IN2
+op[2] => a_nop.IN2
+op[2] => a_sta.IN2
+op[2] => a_lda.IN2
+op[2] => a_add.IN2
+op[2] => a_jmp.IN2
+op[2] => a_jn.IN2
+op[2] => a_jz.IN2
+op[3] => a_jmp.IN3
+op[3] => a_jn.IN3
+op[3] => a_jz.IN3
+op[3] => a_hlt.IN3
+op[3] => a_nop.IN3
+op[3] => a_sta.IN3
+op[3] => a_lda.IN3
+op[3] => a_add.IN3
+op[3] => a_or.IN3
+op[3] => a_and.IN3
+op[3] => a_not.IN3
+nop <= a_nop.DB_MAX_OUTPUT_PORT_TYPE
+sta <= a_sta.DB_MAX_OUTPUT_PORT_TYPE
+lda <= a_lda.DB_MAX_OUTPUT_PORT_TYPE
+add <= a_add.DB_MAX_OUTPUT_PORT_TYPE
+or_op <= a_or.DB_MAX_OUTPUT_PORT_TYPE
+and_op <= a_and.DB_MAX_OUTPUT_PORT_TYPE
+not_op <= a_not.DB_MAX_OUTPUT_PORT_TYPE
+jmp <= a_jmp.DB_MAX_OUTPUT_PORT_TYPE
+jn <= a_jn.DB_MAX_OUTPUT_PORT_TYPE
+jz <= a_jz.DB_MAX_OUTPUT_PORT_TYPE
+hlt <= a_hlt.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|neander_top|controle_top:u_controle|unidade_controle:u_uc
+t0 => g_rem.IN2
+t1 => g_rd.IN2
+t1 => g_incpc.IN2
+t2 => g_cri.DATAIN
+t3 => g_rem3.IN1
+t3 => g_t3_j.IN1
+t3 => g_ac_not.IN0
+t3 => g_f3nop.IN0
+t3 => g_t3_jnnl_jzzl.IN1
+t4 => g_rd4.IN1
+t5 => g_rem5.IN1
+t5 => g_sel.IN1
+t5 => g_cpc.IN1
+t5 => g_f5.IN1
+t6 => g_rd6.IN1
+t6 => g_crdm.IN0
+t7 => g_wr.IN0
+t7 => g_ct_t6.IN1
+t7 => g_uy.IN0
+t7 => g_uadd.IN0
+t7 => g_uand.IN0
+t7 => g_uor.IN0
+t7 => g_f6.IN1
+nop => g_f3nop.IN1
+sta => g_end.IN2
+sta => g_dado.IN0
+sta => g_wr.IN1
+sta => g_crdm.IN1
+lda => g_end.IN3
+lda => g_dado.IN1
+lda => g_ulamem.IN0
+lda => g_uy.IN1
+add => g_end.IN4
+add => g_dado.IN2
+add => g_ulamem.IN1
+add => g_uadd.IN1
+or_op => g_end.IN5
+or_op => g_dado.IN3
+or_op => g_ulamem.IN2
+or_op => g_uor.IN1
+and_op => g_end.IN6
+and_op => g_dado.IN4
+and_op => g_ulamem.IN3
+and_op => g_uand.IN1
+not_op => g_ac_not.IN1
+jmp => g_end.IN7
+jmp => g_jmpval.IN2
+jmp => g_jmpqualq.IN2
+jn => g_jnt.IN0
+jn => g_jnnl.IN0
+jz => g_jzt.IN0
+jz => g_jzzl.IN0
+n_flag => g_jnt.IN1
+n_flag => g_jnnl.IN1
+z_flag => g_jzt.IN1
+z_flag => g_jzzl.IN1
+cargaPC <= g_cpc.DB_MAX_OUTPUT_PORT_TYPE
+incrementaPC <= g_incpc.DB_MAX_OUTPUT_PORT_TYPE
+sel <= g_sel.DB_MAX_OUTPUT_PORT_TYPE
+cargaREM <= g_rem.DB_MAX_OUTPUT_PORT_TYPE
+read <= g_rd.DB_MAX_OUTPUT_PORT_TYPE
+write <= g_wr.DB_MAX_OUTPUT_PORT_TYPE
+cargaRDM <= g_crdm.DB_MAX_OUTPUT_PORT_TYPE
+cargaAC <= g_cac.DB_MAX_OUTPUT_PORT_TYPE
+cargaNZ <= g_cnz.DB_MAX_OUTPUT_PORT_TYPE
+cargaRI <= g_cri.DB_MAX_OUTPUT_PORT_TYPE
+goto_t0 <= g_gt0.DB_MAX_OUTPUT_PORT_TYPE
+ula_y <= g_uy.DB_MAX_OUTPUT_PORT_TYPE
+ula_add <= g_uadd.DB_MAX_OUTPUT_PORT_TYPE
+ula_and <= g_uand.DB_MAX_OUTPUT_PORT_TYPE
+ula_or <= g_uor.DB_MAX_OUTPUT_PORT_TYPE
+ula_not <= g_unot.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|neander_top|controle_top:u_controle|codificador_ula:u_cod_ula
+ula_y => ~NO_FANOUT~
+ula_add => g_sel0.IN0
+ula_and => g_sel1.IN0
+ula_or => g_sel0.IN1
+ula_or => g_sel1.IN1
+ula_not => g_sel2.DATAIN
+selUAL[0] <= g_sel0.DB_MAX_OUTPUT_PORT_TYPE
+selUAL[1] <= g_sel1.DB_MAX_OUTPUT_PORT_TYPE
+selUAL[2] <= g_sel2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|neander_top|pc:u_pc
+clk => clk.IN8
+rst_n => rst_n.IN8
+cargaPC => cargaPC.IN8
+incrementaPC => incrementaPC.IN9
+D[0] => D[0].IN1
+D[1] => D[1].IN1
+D[2] => D[2].IN1
+D[3] => D[3].IN1
+D[4] => D[4].IN1
+D[5] => D[5].IN1
+D[6] => D[6].IN1
+D[7] => D[7].IN1
+Q[0] <= pc_slice:bit0.Q
+Q[1] <= pc_slice:bit1.Q
+Q[2] <= pc_slice:bit2.Q
+Q[3] <= pc_slice:bit3.Q
+Q[4] <= pc_slice:bit4.Q
+Q[5] <= pc_slice:bit5.Q
+Q[6] <= pc_slice:bit6.Q
+Q[7] <= pc_slice:bit7.Q
+
+
+|neander_top|pc:u_pc|pc_slice:bit0
+clk => clk.IN1
+rst_n => rst_n.IN1
+D => g_tcarga.IN0
+cargaPC => g_tcarga.IN1
+cargaPC => g_tinc.IN1
+cargaPC => g_thold.IN1
+incrementaPC => g_tinc.IN2
+incrementaPC => g_thold.IN2
+Cin => g_xor_soma.IN1
+Cin => g_and_cout.IN1
+Cout <= g_and_cout.DB_MAX_OUTPUT_PORT_TYPE
+Q <= ffd:u_ffd.q
+
+
+|neander_top|pc:u_pc|pc_slice:bit0|ffd:u_ffd
+clk => q~reg0.CLK
+rst_n => q~reg0.ACLR
+d => q~reg0.DATAIN
+q <= q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|neander_top|pc:u_pc|pc_slice:bit1
+clk => clk.IN1
+rst_n => rst_n.IN1
+D => g_tcarga.IN0
+cargaPC => g_tcarga.IN1
+cargaPC => g_tinc.IN1
+cargaPC => g_thold.IN1
+incrementaPC => g_tinc.IN2
+incrementaPC => g_thold.IN2
+Cin => g_xor_soma.IN1
+Cin => g_and_cout.IN1
+Cout <= g_and_cout.DB_MAX_OUTPUT_PORT_TYPE
+Q <= ffd:u_ffd.q
+
+
+|neander_top|pc:u_pc|pc_slice:bit1|ffd:u_ffd
+clk => q~reg0.CLK
+rst_n => q~reg0.ACLR
+d => q~reg0.DATAIN
+q <= q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|neander_top|pc:u_pc|pc_slice:bit2
+clk => clk.IN1
+rst_n => rst_n.IN1
+D => g_tcarga.IN0
+cargaPC => g_tcarga.IN1
+cargaPC => g_tinc.IN1
+cargaPC => g_thold.IN1
+incrementaPC => g_tinc.IN2
+incrementaPC => g_thold.IN2
+Cin => g_xor_soma.IN1
+Cin => g_and_cout.IN1
+Cout <= g_and_cout.DB_MAX_OUTPUT_PORT_TYPE
+Q <= ffd:u_ffd.q
+
+
+|neander_top|pc:u_pc|pc_slice:bit2|ffd:u_ffd
+clk => q~reg0.CLK
+rst_n => q~reg0.ACLR
+d => q~reg0.DATAIN
+q <= q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|neander_top|pc:u_pc|pc_slice:bit3
+clk => clk.IN1
+rst_n => rst_n.IN1
+D => g_tcarga.IN0
+cargaPC => g_tcarga.IN1
+cargaPC => g_tinc.IN1
+cargaPC => g_thold.IN1
+incrementaPC => g_tinc.IN2
+incrementaPC => g_thold.IN2
+Cin => g_xor_soma.IN1
+Cin => g_and_cout.IN1
+Cout <= g_and_cout.DB_MAX_OUTPUT_PORT_TYPE
+Q <= ffd:u_ffd.q
+
+
+|neander_top|pc:u_pc|pc_slice:bit3|ffd:u_ffd
+clk => q~reg0.CLK
+rst_n => q~reg0.ACLR
+d => q~reg0.DATAIN
+q <= q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|neander_top|pc:u_pc|pc_slice:bit4
+clk => clk.IN1
+rst_n => rst_n.IN1
+D => g_tcarga.IN0
+cargaPC => g_tcarga.IN1
+cargaPC => g_tinc.IN1
+cargaPC => g_thold.IN1
+incrementaPC => g_tinc.IN2
+incrementaPC => g_thold.IN2
+Cin => g_xor_soma.IN1
+Cin => g_and_cout.IN1
+Cout <= g_and_cout.DB_MAX_OUTPUT_PORT_TYPE
+Q <= ffd:u_ffd.q
+
+
+|neander_top|pc:u_pc|pc_slice:bit4|ffd:u_ffd
+clk => q~reg0.CLK
+rst_n => q~reg0.ACLR
+d => q~reg0.DATAIN
+q <= q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|neander_top|pc:u_pc|pc_slice:bit5
+clk => clk.IN1
+rst_n => rst_n.IN1
+D => g_tcarga.IN0
+cargaPC => g_tcarga.IN1
+cargaPC => g_tinc.IN1
+cargaPC => g_thold.IN1
+incrementaPC => g_tinc.IN2
+incrementaPC => g_thold.IN2
+Cin => g_xor_soma.IN1
+Cin => g_and_cout.IN1
+Cout <= g_and_cout.DB_MAX_OUTPUT_PORT_TYPE
+Q <= ffd:u_ffd.q
+
+
+|neander_top|pc:u_pc|pc_slice:bit5|ffd:u_ffd
+clk => q~reg0.CLK
+rst_n => q~reg0.ACLR
+d => q~reg0.DATAIN
+q <= q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|neander_top|pc:u_pc|pc_slice:bit6
+clk => clk.IN1
+rst_n => rst_n.IN1
+D => g_tcarga.IN0
+cargaPC => g_tcarga.IN1
+cargaPC => g_tinc.IN1
+cargaPC => g_thold.IN1
+incrementaPC => g_tinc.IN2
+incrementaPC => g_thold.IN2
+Cin => g_xor_soma.IN1
+Cin => g_and_cout.IN1
+Cout <= g_and_cout.DB_MAX_OUTPUT_PORT_TYPE
+Q <= ffd:u_ffd.q
+
+
+|neander_top|pc:u_pc|pc_slice:bit6|ffd:u_ffd
+clk => q~reg0.CLK
+rst_n => q~reg0.ACLR
+d => q~reg0.DATAIN
+q <= q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|neander_top|pc:u_pc|pc_slice:bit7
+clk => clk.IN1
+rst_n => rst_n.IN1
+D => g_tcarga.IN0
+cargaPC => g_tcarga.IN1
+cargaPC => g_tinc.IN1
+cargaPC => g_thold.IN1
+incrementaPC => g_tinc.IN2
+incrementaPC => g_thold.IN2
+Cin => g_xor_soma.IN1
+Cin => g_and_cout.IN1
+Cout <= g_and_cout.DB_MAX_OUTPUT_PORT_TYPE
+Q <= ffd:u_ffd.q
+
+
+|neander_top|pc:u_pc|pc_slice:bit7|ffd:u_ffd
+clk => q~reg0.CLK
+rst_n => q~reg0.ACLR
+d => q~reg0.DATAIN
+q <= q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|neander_top|mux2x1_8b:u_mux_rem
+d0[0] => out.DATAA
+d0[1] => out.DATAA
+d0[2] => out.DATAA
+d0[3] => out.DATAA
+d0[4] => out.DATAA
+d0[5] => out.DATAA
+d0[6] => out.DATAA
+d0[7] => out.DATAA
+d1[0] => out.DATAB
+d1[1] => out.DATAB
+d1[2] => out.DATAB
+d1[3] => out.DATAB
+d1[4] => out.DATAB
+d1[5] => out.DATAB
+d1[6] => out.DATAB
+d1[7] => out.DATAB
+sel => out.OUTPUTSELECT
+sel => out.OUTPUTSELECT
+sel => out.OUTPUTSELECT
+sel => out.OUTPUTSELECT
+sel => out.OUTPUTSELECT
+sel => out.OUTPUTSELECT
+sel => out.OUTPUTSELECT
+sel => out.OUTPUTSELECT
+out[0] <= out.DB_MAX_OUTPUT_PORT_TYPE
+out[1] <= out.DB_MAX_OUTPUT_PORT_TYPE
+out[2] <= out.DB_MAX_OUTPUT_PORT_TYPE
+out[3] <= out.DB_MAX_OUTPUT_PORT_TYPE
+out[4] <= out.DB_MAX_OUTPUT_PORT_TYPE
+out[5] <= out.DB_MAX_OUTPUT_PORT_TYPE
+out[6] <= out.DB_MAX_OUTPUT_PORT_TYPE
+out[7] <= out.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|neander_top|reg_rem:u_rem
+clk => clk.IN1
+rst_n => rst_n.IN1
+cargaREM => cargaREM.IN1
+d[0] => d[0].IN1
+d[1] => d[1].IN1
+d[2] => d[2].IN1
+d[3] => d[3].IN1
+d[4] => d[4].IN1
+d[5] => d[5].IN1
+d[6] => d[6].IN1
+d[7] => d[7].IN1
+q[0] <= reg8:u_rem.q
+q[1] <= reg8:u_rem.q
+q[2] <= reg8:u_rem.q
+q[3] <= reg8:u_rem.q
+q[4] <= reg8:u_rem.q
+q[5] <= reg8:u_rem.q
+q[6] <= reg8:u_rem.q
+q[7] <= reg8:u_rem.q
+
+
+|neander_top|reg_rem:u_rem|reg8:u_rem
+clk => clk.IN8
+rst_n => rst_n.IN8
+load => load.IN8
+d[0] => d[0].IN1
+d[1] => d[1].IN1
+d[2] => d[2].IN1
+d[3] => d[3].IN1
+d[4] => d[4].IN1
+d[5] => d[5].IN1
+d[6] => d[6].IN1
+d[7] => d[7].IN1
+q[0] <= reg1b:gen_reg8[0].bit_inst.q
+q[1] <= reg1b:gen_reg8[1].bit_inst.q
+q[2] <= reg1b:gen_reg8[2].bit_inst.q
+q[3] <= reg1b:gen_reg8[3].bit_inst.q
+q[4] <= reg1b:gen_reg8[4].bit_inst.q
+q[5] <= reg1b:gen_reg8[5].bit_inst.q
+q[6] <= reg1b:gen_reg8[6].bit_inst.q
+q[7] <= reg1b:gen_reg8[7].bit_inst.q
+
+
+|neander_top|reg_rem:u_rem|reg8:u_rem|reg1b:gen_reg8[0].bit_inst
+clk => clk.IN1
+rst_n => rst_n.IN1
+load => u_and_d.IN0
+load => u_and_q.IN1
+d => u_and_d.IN1
+q <= ffd:u_ff.q
+
+
+|neander_top|reg_rem:u_rem|reg8:u_rem|reg1b:gen_reg8[0].bit_inst|ffd:u_ff
+clk => q~reg0.CLK
+rst_n => q~reg0.ACLR
+d => q~reg0.DATAIN
+q <= q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|neander_top|reg_rem:u_rem|reg8:u_rem|reg1b:gen_reg8[1].bit_inst
+clk => clk.IN1
+rst_n => rst_n.IN1
+load => u_and_d.IN0
+load => u_and_q.IN1
+d => u_and_d.IN1
+q <= ffd:u_ff.q
+
+
+|neander_top|reg_rem:u_rem|reg8:u_rem|reg1b:gen_reg8[1].bit_inst|ffd:u_ff
+clk => q~reg0.CLK
+rst_n => q~reg0.ACLR
+d => q~reg0.DATAIN
+q <= q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|neander_top|reg_rem:u_rem|reg8:u_rem|reg1b:gen_reg8[2].bit_inst
+clk => clk.IN1
+rst_n => rst_n.IN1
+load => u_and_d.IN0
+load => u_and_q.IN1
+d => u_and_d.IN1
+q <= ffd:u_ff.q
+
+
+|neander_top|reg_rem:u_rem|reg8:u_rem|reg1b:gen_reg8[2].bit_inst|ffd:u_ff
+clk => q~reg0.CLK
+rst_n => q~reg0.ACLR
+d => q~reg0.DATAIN
+q <= q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|neander_top|reg_rem:u_rem|reg8:u_rem|reg1b:gen_reg8[3].bit_inst
+clk => clk.IN1
+rst_n => rst_n.IN1
+load => u_and_d.IN0
+load => u_and_q.IN1
+d => u_and_d.IN1
+q <= ffd:u_ff.q
+
+
+|neander_top|reg_rem:u_rem|reg8:u_rem|reg1b:gen_reg8[3].bit_inst|ffd:u_ff
+clk => q~reg0.CLK
+rst_n => q~reg0.ACLR
+d => q~reg0.DATAIN
+q <= q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|neander_top|reg_rem:u_rem|reg8:u_rem|reg1b:gen_reg8[4].bit_inst
+clk => clk.IN1
+rst_n => rst_n.IN1
+load => u_and_d.IN0
+load => u_and_q.IN1
+d => u_and_d.IN1
+q <= ffd:u_ff.q
+
+
+|neander_top|reg_rem:u_rem|reg8:u_rem|reg1b:gen_reg8[4].bit_inst|ffd:u_ff
+clk => q~reg0.CLK
+rst_n => q~reg0.ACLR
+d => q~reg0.DATAIN
+q <= q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|neander_top|reg_rem:u_rem|reg8:u_rem|reg1b:gen_reg8[5].bit_inst
+clk => clk.IN1
+rst_n => rst_n.IN1
+load => u_and_d.IN0
+load => u_and_q.IN1
+d => u_and_d.IN1
+q <= ffd:u_ff.q
+
+
+|neander_top|reg_rem:u_rem|reg8:u_rem|reg1b:gen_reg8[5].bit_inst|ffd:u_ff
+clk => q~reg0.CLK
+rst_n => q~reg0.ACLR
+d => q~reg0.DATAIN
+q <= q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|neander_top|reg_rem:u_rem|reg8:u_rem|reg1b:gen_reg8[6].bit_inst
+clk => clk.IN1
+rst_n => rst_n.IN1
+load => u_and_d.IN0
+load => u_and_q.IN1
+d => u_and_d.IN1
+q <= ffd:u_ff.q
+
+
+|neander_top|reg_rem:u_rem|reg8:u_rem|reg1b:gen_reg8[6].bit_inst|ffd:u_ff
+clk => q~reg0.CLK
+rst_n => q~reg0.ACLR
+d => q~reg0.DATAIN
+q <= q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|neander_top|reg_rem:u_rem|reg8:u_rem|reg1b:gen_reg8[7].bit_inst
+clk => clk.IN1
+rst_n => rst_n.IN1
+load => u_and_d.IN0
+load => u_and_q.IN1
+d => u_and_d.IN1
+q <= ffd:u_ff.q
+
+
+|neander_top|reg_rem:u_rem|reg8:u_rem|reg1b:gen_reg8[7].bit_inst|ffd:u_ff
+clk => q~reg0.CLK
+rst_n => q~reg0.ACLR
+d => q~reg0.DATAIN
+q <= q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|neander_top|memoria:u_mem
+entrada[0] => Decoder0.IN7
+entrada[1] => Decoder0.IN6
+entrada[2] => Decoder0.IN5
+entrada[3] => Decoder0.IN4
+entrada[4] => Decoder0.IN3
+entrada[5] => Decoder0.IN2
+entrada[6] => Decoder0.IN1
+entrada[7] => Decoder0.IN0
+saida[0] <= WideOr6.DB_MAX_OUTPUT_PORT_TYPE
+saida[1] <= WideOr5.DB_MAX_OUTPUT_PORT_TYPE
+saida[2] <= WideOr4.DB_MAX_OUTPUT_PORT_TYPE
+saida[3] <= WideOr3.DB_MAX_OUTPUT_PORT_TYPE
+saida[4] <= WideOr2.DB_MAX_OUTPUT_PORT_TYPE
+saida[5] <= WideOr1.DB_MAX_OUTPUT_PORT_TYPE
+saida[6] <= saida.DB_MAX_OUTPUT_PORT_TYPE
+saida[7] <= WideOr0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|neander_top|mux2x1_8b:u_mux_rdm
+d0[0] => out.DATAA
+d0[1] => out.DATAA
+d0[2] => out.DATAA
+d0[3] => out.DATAA
+d0[4] => out.DATAA
+d0[5] => out.DATAA
+d0[6] => out.DATAA
+d0[7] => out.DATAA
+d1[0] => out.DATAB
+d1[1] => out.DATAB
+d1[2] => out.DATAB
+d1[3] => out.DATAB
+d1[4] => out.DATAB
+d1[5] => out.DATAB
+d1[6] => out.DATAB
+d1[7] => out.DATAB
+sel => out.OUTPUTSELECT
+sel => out.OUTPUTSELECT
+sel => out.OUTPUTSELECT
+sel => out.OUTPUTSELECT
+sel => out.OUTPUTSELECT
+sel => out.OUTPUTSELECT
+sel => out.OUTPUTSELECT
+sel => out.OUTPUTSELECT
+out[0] <= out.DB_MAX_OUTPUT_PORT_TYPE
+out[1] <= out.DB_MAX_OUTPUT_PORT_TYPE
+out[2] <= out.DB_MAX_OUTPUT_PORT_TYPE
+out[3] <= out.DB_MAX_OUTPUT_PORT_TYPE
+out[4] <= out.DB_MAX_OUTPUT_PORT_TYPE
+out[5] <= out.DB_MAX_OUTPUT_PORT_TYPE
+out[6] <= out.DB_MAX_OUTPUT_PORT_TYPE
+out[7] <= out.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|neander_top|reg_rdm:u_rdm
+clk => clk.IN1
+rst_n => rst_n.IN1
+cargaRDM => cargaRDM.IN1
+d[0] => d[0].IN1
+d[1] => d[1].IN1
+d[2] => d[2].IN1
+d[3] => d[3].IN1
+d[4] => d[4].IN1
+d[5] => d[5].IN1
+d[6] => d[6].IN1
+d[7] => d[7].IN1
+q[0] <= reg8:u_rdm.q
+q[1] <= reg8:u_rdm.q
+q[2] <= reg8:u_rdm.q
+q[3] <= reg8:u_rdm.q
+q[4] <= reg8:u_rdm.q
+q[5] <= reg8:u_rdm.q
+q[6] <= reg8:u_rdm.q
+q[7] <= reg8:u_rdm.q
+
+
+|neander_top|reg_rdm:u_rdm|reg8:u_rdm
+clk => clk.IN8
+rst_n => rst_n.IN8
+load => load.IN8
+d[0] => d[0].IN1
+d[1] => d[1].IN1
+d[2] => d[2].IN1
+d[3] => d[3].IN1
+d[4] => d[4].IN1
+d[5] => d[5].IN1
+d[6] => d[6].IN1
+d[7] => d[7].IN1
+q[0] <= reg1b:gen_reg8[0].bit_inst.q
+q[1] <= reg1b:gen_reg8[1].bit_inst.q
+q[2] <= reg1b:gen_reg8[2].bit_inst.q
+q[3] <= reg1b:gen_reg8[3].bit_inst.q
+q[4] <= reg1b:gen_reg8[4].bit_inst.q
+q[5] <= reg1b:gen_reg8[5].bit_inst.q
+q[6] <= reg1b:gen_reg8[6].bit_inst.q
+q[7] <= reg1b:gen_reg8[7].bit_inst.q
+
+
+|neander_top|reg_rdm:u_rdm|reg8:u_rdm|reg1b:gen_reg8[0].bit_inst
+clk => clk.IN1
+rst_n => rst_n.IN1
+load => u_and_d.IN0
+load => u_and_q.IN1
+d => u_and_d.IN1
+q <= ffd:u_ff.q
+
+
+|neander_top|reg_rdm:u_rdm|reg8:u_rdm|reg1b:gen_reg8[0].bit_inst|ffd:u_ff
+clk => q~reg0.CLK
+rst_n => q~reg0.ACLR
+d => q~reg0.DATAIN
+q <= q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|neander_top|reg_rdm:u_rdm|reg8:u_rdm|reg1b:gen_reg8[1].bit_inst
+clk => clk.IN1
+rst_n => rst_n.IN1
+load => u_and_d.IN0
+load => u_and_q.IN1
+d => u_and_d.IN1
+q <= ffd:u_ff.q
+
+
+|neander_top|reg_rdm:u_rdm|reg8:u_rdm|reg1b:gen_reg8[1].bit_inst|ffd:u_ff
+clk => q~reg0.CLK
+rst_n => q~reg0.ACLR
+d => q~reg0.DATAIN
+q <= q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|neander_top|reg_rdm:u_rdm|reg8:u_rdm|reg1b:gen_reg8[2].bit_inst
+clk => clk.IN1
+rst_n => rst_n.IN1
+load => u_and_d.IN0
+load => u_and_q.IN1
+d => u_and_d.IN1
+q <= ffd:u_ff.q
+
+
+|neander_top|reg_rdm:u_rdm|reg8:u_rdm|reg1b:gen_reg8[2].bit_inst|ffd:u_ff
+clk => q~reg0.CLK
+rst_n => q~reg0.ACLR
+d => q~reg0.DATAIN
+q <= q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|neander_top|reg_rdm:u_rdm|reg8:u_rdm|reg1b:gen_reg8[3].bit_inst
+clk => clk.IN1
+rst_n => rst_n.IN1
+load => u_and_d.IN0
+load => u_and_q.IN1
+d => u_and_d.IN1
+q <= ffd:u_ff.q
+
+
+|neander_top|reg_rdm:u_rdm|reg8:u_rdm|reg1b:gen_reg8[3].bit_inst|ffd:u_ff
+clk => q~reg0.CLK
+rst_n => q~reg0.ACLR
+d => q~reg0.DATAIN
+q <= q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|neander_top|reg_rdm:u_rdm|reg8:u_rdm|reg1b:gen_reg8[4].bit_inst
+clk => clk.IN1
+rst_n => rst_n.IN1
+load => u_and_d.IN0
+load => u_and_q.IN1
+d => u_and_d.IN1
+q <= ffd:u_ff.q
+
+
+|neander_top|reg_rdm:u_rdm|reg8:u_rdm|reg1b:gen_reg8[4].bit_inst|ffd:u_ff
+clk => q~reg0.CLK
+rst_n => q~reg0.ACLR
+d => q~reg0.DATAIN
+q <= q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|neander_top|reg_rdm:u_rdm|reg8:u_rdm|reg1b:gen_reg8[5].bit_inst
+clk => clk.IN1
+rst_n => rst_n.IN1
+load => u_and_d.IN0
+load => u_and_q.IN1
+d => u_and_d.IN1
+q <= ffd:u_ff.q
+
+
+|neander_top|reg_rdm:u_rdm|reg8:u_rdm|reg1b:gen_reg8[5].bit_inst|ffd:u_ff
+clk => q~reg0.CLK
+rst_n => q~reg0.ACLR
+d => q~reg0.DATAIN
+q <= q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|neander_top|reg_rdm:u_rdm|reg8:u_rdm|reg1b:gen_reg8[6].bit_inst
+clk => clk.IN1
+rst_n => rst_n.IN1
+load => u_and_d.IN0
+load => u_and_q.IN1
+d => u_and_d.IN1
+q <= ffd:u_ff.q
+
+
+|neander_top|reg_rdm:u_rdm|reg8:u_rdm|reg1b:gen_reg8[6].bit_inst|ffd:u_ff
+clk => q~reg0.CLK
+rst_n => q~reg0.ACLR
+d => q~reg0.DATAIN
+q <= q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|neander_top|reg_rdm:u_rdm|reg8:u_rdm|reg1b:gen_reg8[7].bit_inst
+clk => clk.IN1
+rst_n => rst_n.IN1
+load => u_and_d.IN0
+load => u_and_q.IN1
+d => u_and_d.IN1
+q <= ffd:u_ff.q
+
+
+|neander_top|reg_rdm:u_rdm|reg8:u_rdm|reg1b:gen_reg8[7].bit_inst|ffd:u_ff
+clk => q~reg0.CLK
+rst_n => q~reg0.ACLR
+d => q~reg0.DATAIN
+q <= q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|neander_top|reg_ri:u_ri
+clk => clk.IN1
+rst_n => rst_n.IN1
+cargaRI => cargaRI.IN1
+d[0] => d[0].IN1
+d[1] => d[1].IN1
+d[2] => d[2].IN1
+d[3] => d[3].IN1
+d[4] => d[4].IN1
+d[5] => d[5].IN1
+d[6] => d[6].IN1
+d[7] => d[7].IN1
+q[0] <= reg8:u_ri.q
+q[1] <= reg8:u_ri.q
+q[2] <= reg8:u_ri.q
+q[3] <= reg8:u_ri.q
+q[4] <= reg8:u_ri.q
+q[5] <= reg8:u_ri.q
+q[6] <= reg8:u_ri.q
+q[7] <= reg8:u_ri.q
+
+
+|neander_top|reg_ri:u_ri|reg8:u_ri
+clk => clk.IN8
+rst_n => rst_n.IN8
+load => load.IN8
+d[0] => d[0].IN1
+d[1] => d[1].IN1
+d[2] => d[2].IN1
+d[3] => d[3].IN1
+d[4] => d[4].IN1
+d[5] => d[5].IN1
+d[6] => d[6].IN1
+d[7] => d[7].IN1
+q[0] <= reg1b:gen_reg8[0].bit_inst.q
+q[1] <= reg1b:gen_reg8[1].bit_inst.q
+q[2] <= reg1b:gen_reg8[2].bit_inst.q
+q[3] <= reg1b:gen_reg8[3].bit_inst.q
+q[4] <= reg1b:gen_reg8[4].bit_inst.q
+q[5] <= reg1b:gen_reg8[5].bit_inst.q
+q[6] <= reg1b:gen_reg8[6].bit_inst.q
+q[7] <= reg1b:gen_reg8[7].bit_inst.q
+
+
+|neander_top|reg_ri:u_ri|reg8:u_ri|reg1b:gen_reg8[0].bit_inst
+clk => clk.IN1
+rst_n => rst_n.IN1
+load => u_and_d.IN0
+load => u_and_q.IN1
+d => u_and_d.IN1
+q <= ffd:u_ff.q
+
+
+|neander_top|reg_ri:u_ri|reg8:u_ri|reg1b:gen_reg8[0].bit_inst|ffd:u_ff
+clk => q~reg0.CLK
+rst_n => q~reg0.ACLR
+d => q~reg0.DATAIN
+q <= q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|neander_top|reg_ri:u_ri|reg8:u_ri|reg1b:gen_reg8[1].bit_inst
+clk => clk.IN1
+rst_n => rst_n.IN1
+load => u_and_d.IN0
+load => u_and_q.IN1
+d => u_and_d.IN1
+q <= ffd:u_ff.q
+
+
+|neander_top|reg_ri:u_ri|reg8:u_ri|reg1b:gen_reg8[1].bit_inst|ffd:u_ff
+clk => q~reg0.CLK
+rst_n => q~reg0.ACLR
+d => q~reg0.DATAIN
+q <= q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|neander_top|reg_ri:u_ri|reg8:u_ri|reg1b:gen_reg8[2].bit_inst
+clk => clk.IN1
+rst_n => rst_n.IN1
+load => u_and_d.IN0
+load => u_and_q.IN1
+d => u_and_d.IN1
+q <= ffd:u_ff.q
+
+
+|neander_top|reg_ri:u_ri|reg8:u_ri|reg1b:gen_reg8[2].bit_inst|ffd:u_ff
+clk => q~reg0.CLK
+rst_n => q~reg0.ACLR
+d => q~reg0.DATAIN
+q <= q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|neander_top|reg_ri:u_ri|reg8:u_ri|reg1b:gen_reg8[3].bit_inst
+clk => clk.IN1
+rst_n => rst_n.IN1
+load => u_and_d.IN0
+load => u_and_q.IN1
+d => u_and_d.IN1
+q <= ffd:u_ff.q
+
+
+|neander_top|reg_ri:u_ri|reg8:u_ri|reg1b:gen_reg8[3].bit_inst|ffd:u_ff
+clk => q~reg0.CLK
+rst_n => q~reg0.ACLR
+d => q~reg0.DATAIN
+q <= q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|neander_top|reg_ri:u_ri|reg8:u_ri|reg1b:gen_reg8[4].bit_inst
+clk => clk.IN1
+rst_n => rst_n.IN1
+load => u_and_d.IN0
+load => u_and_q.IN1
+d => u_and_d.IN1
+q <= ffd:u_ff.q
+
+
+|neander_top|reg_ri:u_ri|reg8:u_ri|reg1b:gen_reg8[4].bit_inst|ffd:u_ff
+clk => q~reg0.CLK
+rst_n => q~reg0.ACLR
+d => q~reg0.DATAIN
+q <= q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|neander_top|reg_ri:u_ri|reg8:u_ri|reg1b:gen_reg8[5].bit_inst
+clk => clk.IN1
+rst_n => rst_n.IN1
+load => u_and_d.IN0
+load => u_and_q.IN1
+d => u_and_d.IN1
+q <= ffd:u_ff.q
+
+
+|neander_top|reg_ri:u_ri|reg8:u_ri|reg1b:gen_reg8[5].bit_inst|ffd:u_ff
+clk => q~reg0.CLK
+rst_n => q~reg0.ACLR
+d => q~reg0.DATAIN
+q <= q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|neander_top|reg_ri:u_ri|reg8:u_ri|reg1b:gen_reg8[6].bit_inst
+clk => clk.IN1
+rst_n => rst_n.IN1
+load => u_and_d.IN0
+load => u_and_q.IN1
+d => u_and_d.IN1
+q <= ffd:u_ff.q
+
+
+|neander_top|reg_ri:u_ri|reg8:u_ri|reg1b:gen_reg8[6].bit_inst|ffd:u_ff
+clk => q~reg0.CLK
+rst_n => q~reg0.ACLR
+d => q~reg0.DATAIN
+q <= q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|neander_top|reg_ri:u_ri|reg8:u_ri|reg1b:gen_reg8[7].bit_inst
+clk => clk.IN1
+rst_n => rst_n.IN1
+load => u_and_d.IN0
+load => u_and_q.IN1
+d => u_and_d.IN1
+q <= ffd:u_ff.q
+
+
+|neander_top|reg_ri:u_ri|reg8:u_ri|reg1b:gen_reg8[7].bit_inst|ffd:u_ff
+clk => q~reg0.CLK
+rst_n => q~reg0.ACLR
+d => q~reg0.DATAIN
+q <= q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|neander_top|ula:u_ula
+x[0] => Add0.IN8
+x[0] => s.IN0
+x[0] => s.IN0
+x[0] => Mux7.IN6
+x[1] => Add0.IN7
+x[1] => s.IN0
+x[1] => s.IN0
+x[1] => Mux6.IN6
+x[2] => Add0.IN6
+x[2] => s.IN0
+x[2] => s.IN0
+x[2] => Mux5.IN6
+x[3] => Add0.IN5
+x[3] => s.IN0
+x[3] => s.IN0
+x[3] => Mux4.IN6
+x[4] => Add0.IN4
+x[4] => s.IN0
+x[4] => s.IN0
+x[4] => Mux3.IN6
+x[5] => Add0.IN3
+x[5] => s.IN0
+x[5] => s.IN0
+x[5] => Mux2.IN6
+x[6] => Add0.IN2
+x[6] => s.IN0
+x[6] => s.IN0
+x[6] => Mux1.IN6
+x[7] => Add0.IN1
+x[7] => s.IN0
+x[7] => s.IN0
+x[7] => Mux0.IN6
+y[0] => Add0.IN16
+y[0] => s.IN1
+y[0] => s.IN1
+y[0] => Mux7.IN7
+y[1] => Add0.IN15
+y[1] => s.IN1
+y[1] => s.IN1
+y[1] => Mux6.IN7
+y[2] => Add0.IN14
+y[2] => s.IN1
+y[2] => s.IN1
+y[2] => Mux5.IN7
+y[3] => Add0.IN13
+y[3] => s.IN1
+y[3] => s.IN1
+y[3] => Mux4.IN7
+y[4] => Add0.IN12
+y[4] => s.IN1
+y[4] => s.IN1
+y[4] => Mux3.IN7
+y[5] => Add0.IN11
+y[5] => s.IN1
+y[5] => s.IN1
+y[5] => Mux2.IN7
+y[6] => Add0.IN10
+y[6] => s.IN1
+y[6] => s.IN1
+y[6] => Mux1.IN7
+y[7] => Add0.IN9
+y[7] => s.IN1
+y[7] => s.IN1
+y[7] => Mux0.IN7
+selUAL[0] => Mux0.IN10
+selUAL[0] => Mux1.IN10
+selUAL[0] => Mux2.IN10
+selUAL[0] => Mux3.IN10
+selUAL[0] => Mux4.IN10
+selUAL[0] => Mux5.IN10
+selUAL[0] => Mux6.IN10
+selUAL[0] => Mux7.IN10
+selUAL[1] => Mux0.IN9
+selUAL[1] => Mux1.IN9
+selUAL[1] => Mux2.IN9
+selUAL[1] => Mux3.IN9
+selUAL[1] => Mux4.IN9
+selUAL[1] => Mux5.IN9
+selUAL[1] => Mux6.IN9
+selUAL[1] => Mux7.IN9
+selUAL[2] => Mux0.IN8
+selUAL[2] => Mux1.IN8
+selUAL[2] => Mux2.IN8
+selUAL[2] => Mux3.IN8
+selUAL[2] => Mux4.IN8
+selUAL[2] => Mux5.IN8
+selUAL[2] => Mux6.IN8
+selUAL[2] => Mux7.IN8
+s[0] <= Mux7.DB_MAX_OUTPUT_PORT_TYPE
+s[1] <= Mux6.DB_MAX_OUTPUT_PORT_TYPE
+s[2] <= Mux5.DB_MAX_OUTPUT_PORT_TYPE
+s[3] <= Mux4.DB_MAX_OUTPUT_PORT_TYPE
+s[4] <= Mux3.DB_MAX_OUTPUT_PORT_TYPE
+s[5] <= Mux2.DB_MAX_OUTPUT_PORT_TYPE
+s[6] <= Mux1.DB_MAX_OUTPUT_PORT_TYPE
+s[7] <= Mux0.DB_MAX_OUTPUT_PORT_TYPE
+flag_n <= Mux0.DB_MAX_OUTPUT_PORT_TYPE
+flag_z <= Equal0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|neander_top|reg_flags:u_flags
+clk => clk.IN2
+rst_n => rst_n.IN2
+cargaNZ => cargaNZ.IN2
+in_n => in_n.IN1
+in_z => in_z.IN1
+flag_n <= reg1b:bit_n.q
+flag_z <= reg1b:bit_z.q
+
+
+|neander_top|reg_flags:u_flags|reg1b:bit_n
+clk => clk.IN1
+rst_n => rst_n.IN1
+load => u_and_d.IN0
+load => u_and_q.IN1
+d => u_and_d.IN1
+q <= ffd:u_ff.q
+
+
+|neander_top|reg_flags:u_flags|reg1b:bit_n|ffd:u_ff
+clk => q~reg0.CLK
+rst_n => q~reg0.ACLR
+d => q~reg0.DATAIN
+q <= q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|neander_top|reg_flags:u_flags|reg1b:bit_z
+clk => clk.IN1
+rst_n => rst_n.IN1
+load => u_and_d.IN0
+load => u_and_q.IN1
+d => u_and_d.IN1
+q <= ffd:u_ff.q
+
+
+|neander_top|reg_flags:u_flags|reg1b:bit_z|ffd:u_ff
+clk => q~reg0.CLK
+rst_n => q~reg0.ACLR
+d => q~reg0.DATAIN
+q <= q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|neander_top|reg_ac:u_ac
+clk => clk.IN1
+rst_n => rst_n.IN1
+cargaAC => cargaAC.IN1
+d[0] => d[0].IN1
+d[1] => d[1].IN1
+d[2] => d[2].IN1
+d[3] => d[3].IN1
+d[4] => d[4].IN1
+d[5] => d[5].IN1
+d[6] => d[6].IN1
+d[7] => d[7].IN1
+q[0] <= reg8:u_ac.q
+q[1] <= reg8:u_ac.q
+q[2] <= reg8:u_ac.q
+q[3] <= reg8:u_ac.q
+q[4] <= reg8:u_ac.q
+q[5] <= reg8:u_ac.q
+q[6] <= reg8:u_ac.q
+q[7] <= reg8:u_ac.q
+
+
+|neander_top|reg_ac:u_ac|reg8:u_ac
+clk => clk.IN8
+rst_n => rst_n.IN8
+load => load.IN8
+d[0] => d[0].IN1
+d[1] => d[1].IN1
+d[2] => d[2].IN1
+d[3] => d[3].IN1
+d[4] => d[4].IN1
+d[5] => d[5].IN1
+d[6] => d[6].IN1
+d[7] => d[7].IN1
+q[0] <= reg1b:gen_reg8[0].bit_inst.q
+q[1] <= reg1b:gen_reg8[1].bit_inst.q
+q[2] <= reg1b:gen_reg8[2].bit_inst.q
+q[3] <= reg1b:gen_reg8[3].bit_inst.q
+q[4] <= reg1b:gen_reg8[4].bit_inst.q
+q[5] <= reg1b:gen_reg8[5].bit_inst.q
+q[6] <= reg1b:gen_reg8[6].bit_inst.q
+q[7] <= reg1b:gen_reg8[7].bit_inst.q
+
+
+|neander_top|reg_ac:u_ac|reg8:u_ac|reg1b:gen_reg8[0].bit_inst
+clk => clk.IN1
+rst_n => rst_n.IN1
+load => u_and_d.IN0
+load => u_and_q.IN1
+d => u_and_d.IN1
+q <= ffd:u_ff.q
+
+
+|neander_top|reg_ac:u_ac|reg8:u_ac|reg1b:gen_reg8[0].bit_inst|ffd:u_ff
+clk => q~reg0.CLK
+rst_n => q~reg0.ACLR
+d => q~reg0.DATAIN
+q <= q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|neander_top|reg_ac:u_ac|reg8:u_ac|reg1b:gen_reg8[1].bit_inst
+clk => clk.IN1
+rst_n => rst_n.IN1
+load => u_and_d.IN0
+load => u_and_q.IN1
+d => u_and_d.IN1
+q <= ffd:u_ff.q
+
+
+|neander_top|reg_ac:u_ac|reg8:u_ac|reg1b:gen_reg8[1].bit_inst|ffd:u_ff
+clk => q~reg0.CLK
+rst_n => q~reg0.ACLR
+d => q~reg0.DATAIN
+q <= q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|neander_top|reg_ac:u_ac|reg8:u_ac|reg1b:gen_reg8[2].bit_inst
+clk => clk.IN1
+rst_n => rst_n.IN1
+load => u_and_d.IN0
+load => u_and_q.IN1
+d => u_and_d.IN1
+q <= ffd:u_ff.q
+
+
+|neander_top|reg_ac:u_ac|reg8:u_ac|reg1b:gen_reg8[2].bit_inst|ffd:u_ff
+clk => q~reg0.CLK
+rst_n => q~reg0.ACLR
+d => q~reg0.DATAIN
+q <= q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|neander_top|reg_ac:u_ac|reg8:u_ac|reg1b:gen_reg8[3].bit_inst
+clk => clk.IN1
+rst_n => rst_n.IN1
+load => u_and_d.IN0
+load => u_and_q.IN1
+d => u_and_d.IN1
+q <= ffd:u_ff.q
+
+
+|neander_top|reg_ac:u_ac|reg8:u_ac|reg1b:gen_reg8[3].bit_inst|ffd:u_ff
+clk => q~reg0.CLK
+rst_n => q~reg0.ACLR
+d => q~reg0.DATAIN
+q <= q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|neander_top|reg_ac:u_ac|reg8:u_ac|reg1b:gen_reg8[4].bit_inst
+clk => clk.IN1
+rst_n => rst_n.IN1
+load => u_and_d.IN0
+load => u_and_q.IN1
+d => u_and_d.IN1
+q <= ffd:u_ff.q
+
+
+|neander_top|reg_ac:u_ac|reg8:u_ac|reg1b:gen_reg8[4].bit_inst|ffd:u_ff
+clk => q~reg0.CLK
+rst_n => q~reg0.ACLR
+d => q~reg0.DATAIN
+q <= q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|neander_top|reg_ac:u_ac|reg8:u_ac|reg1b:gen_reg8[5].bit_inst
+clk => clk.IN1
+rst_n => rst_n.IN1
+load => u_and_d.IN0
+load => u_and_q.IN1
+d => u_and_d.IN1
+q <= ffd:u_ff.q
+
+
+|neander_top|reg_ac:u_ac|reg8:u_ac|reg1b:gen_reg8[5].bit_inst|ffd:u_ff
+clk => q~reg0.CLK
+rst_n => q~reg0.ACLR
+d => q~reg0.DATAIN
+q <= q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|neander_top|reg_ac:u_ac|reg8:u_ac|reg1b:gen_reg8[6].bit_inst
+clk => clk.IN1
+rst_n => rst_n.IN1
+load => u_and_d.IN0
+load => u_and_q.IN1
+d => u_and_d.IN1
+q <= ffd:u_ff.q
+
+
+|neander_top|reg_ac:u_ac|reg8:u_ac|reg1b:gen_reg8[6].bit_inst|ffd:u_ff
+clk => q~reg0.CLK
+rst_n => q~reg0.ACLR
+d => q~reg0.DATAIN
+q <= q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|neander_top|reg_ac:u_ac|reg8:u_ac|reg1b:gen_reg8[7].bit_inst
+clk => clk.IN1
+rst_n => rst_n.IN1
+load => u_and_d.IN0
+load => u_and_q.IN1
+d => u_and_d.IN1
+q <= ffd:u_ff.q
+
+
+|neander_top|reg_ac:u_ac|reg8:u_ac|reg1b:gen_reg8[7].bit_inst|ffd:u_ff
+clk => q~reg0.CLK
+rst_n => q~reg0.ACLR
+d => q~reg0.DATAIN
+q <= q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|neander_top|bcd_7seg:disp_pc_alto
+in[0] => g_m1.IN0
+in[0] => g_m3.IN0
+in[0] => g_m5.IN0
+in[0] => g_m7.IN0
+in[0] => g_m9.IN0
+in[0] => g_m11.IN0
+in[0] => g_m13.IN0
+in[0] => g_m15.IN0
+in[0] => g_m0.IN0
+in[0] => g_m2.IN0
+in[0] => g_m4.IN0
+in[0] => g_m6.IN0
+in[0] => g_m10.IN0
+in[0] => g_m12.IN0
+in[0] => g_m14.IN0
+in[1] => g_m2.IN1
+in[1] => g_m3.IN1
+in[1] => g_m6.IN1
+in[1] => g_m7.IN1
+in[1] => g_m10.IN1
+in[1] => g_m11.IN1
+in[1] => g_m14.IN1
+in[1] => g_m15.IN1
+in[1] => g_m0.IN1
+in[1] => g_m1.IN1
+in[1] => g_m4.IN1
+in[1] => g_m5.IN1
+in[1] => g_m9.IN1
+in[1] => g_m12.IN1
+in[1] => g_m13.IN1
+in[2] => g_m4.IN2
+in[2] => g_m5.IN2
+in[2] => g_m6.IN2
+in[2] => g_m7.IN2
+in[2] => g_m12.IN2
+in[2] => g_m13.IN2
+in[2] => g_m14.IN2
+in[2] => g_m15.IN2
+in[2] => g_m0.IN2
+in[2] => g_m1.IN2
+in[2] => g_m2.IN2
+in[2] => g_m3.IN2
+in[2] => g_m9.IN2
+in[2] => g_m10.IN2
+in[2] => g_m11.IN2
+in[3] => g_m9.IN3
+in[3] => g_m10.IN3
+in[3] => g_m11.IN3
+in[3] => g_m12.IN3
+in[3] => g_m13.IN3
+in[3] => g_m14.IN3
+in[3] => g_m15.IN3
+in[3] => g_m0.IN3
+in[3] => g_m1.IN3
+in[3] => g_m2.IN3
+in[3] => g_m3.IN3
+in[3] => g_m4.IN3
+in[3] => g_m5.IN3
+in[3] => g_m6.IN3
+in[3] => g_m7.IN3
+seg[0] <= g_sega.DB_MAX_OUTPUT_PORT_TYPE
+seg[1] <= g_segb.DB_MAX_OUTPUT_PORT_TYPE
+seg[2] <= g_segc.DB_MAX_OUTPUT_PORT_TYPE
+seg[3] <= g_segd.DB_MAX_OUTPUT_PORT_TYPE
+seg[4] <= g_sege.DB_MAX_OUTPUT_PORT_TYPE
+seg[5] <= g_segf.DB_MAX_OUTPUT_PORT_TYPE
+seg[6] <= g_segg.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|neander_top|bcd_7seg:disp_pc_baixo
+in[0] => g_m1.IN0
+in[0] => g_m3.IN0
+in[0] => g_m5.IN0
+in[0] => g_m7.IN0
+in[0] => g_m9.IN0
+in[0] => g_m11.IN0
+in[0] => g_m13.IN0
+in[0] => g_m15.IN0
+in[0] => g_m0.IN0
+in[0] => g_m2.IN0
+in[0] => g_m4.IN0
+in[0] => g_m6.IN0
+in[0] => g_m10.IN0
+in[0] => g_m12.IN0
+in[0] => g_m14.IN0
+in[1] => g_m2.IN1
+in[1] => g_m3.IN1
+in[1] => g_m6.IN1
+in[1] => g_m7.IN1
+in[1] => g_m10.IN1
+in[1] => g_m11.IN1
+in[1] => g_m14.IN1
+in[1] => g_m15.IN1
+in[1] => g_m0.IN1
+in[1] => g_m1.IN1
+in[1] => g_m4.IN1
+in[1] => g_m5.IN1
+in[1] => g_m9.IN1
+in[1] => g_m12.IN1
+in[1] => g_m13.IN1
+in[2] => g_m4.IN2
+in[2] => g_m5.IN2
+in[2] => g_m6.IN2
+in[2] => g_m7.IN2
+in[2] => g_m12.IN2
+in[2] => g_m13.IN2
+in[2] => g_m14.IN2
+in[2] => g_m15.IN2
+in[2] => g_m0.IN2
+in[2] => g_m1.IN2
+in[2] => g_m2.IN2
+in[2] => g_m3.IN2
+in[2] => g_m9.IN2
+in[2] => g_m10.IN2
+in[2] => g_m11.IN2
+in[3] => g_m9.IN3
+in[3] => g_m10.IN3
+in[3] => g_m11.IN3
+in[3] => g_m12.IN3
+in[3] => g_m13.IN3
+in[3] => g_m14.IN3
+in[3] => g_m15.IN3
+in[3] => g_m0.IN3
+in[3] => g_m1.IN3
+in[3] => g_m2.IN3
+in[3] => g_m3.IN3
+in[3] => g_m4.IN3
+in[3] => g_m5.IN3
+in[3] => g_m6.IN3
+in[3] => g_m7.IN3
+seg[0] <= g_sega.DB_MAX_OUTPUT_PORT_TYPE
+seg[1] <= g_segb.DB_MAX_OUTPUT_PORT_TYPE
+seg[2] <= g_segc.DB_MAX_OUTPUT_PORT_TYPE
+seg[3] <= g_segd.DB_MAX_OUTPUT_PORT_TYPE
+seg[4] <= g_sege.DB_MAX_OUTPUT_PORT_TYPE
+seg[5] <= g_segf.DB_MAX_OUTPUT_PORT_TYPE
+seg[6] <= g_segg.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|neander_top|bcd_7seg:disp_ac_alto
+in[0] => g_m1.IN0
+in[0] => g_m3.IN0
+in[0] => g_m5.IN0
+in[0] => g_m7.IN0
+in[0] => g_m9.IN0
+in[0] => g_m11.IN0
+in[0] => g_m13.IN0
+in[0] => g_m15.IN0
+in[0] => g_m0.IN0
+in[0] => g_m2.IN0
+in[0] => g_m4.IN0
+in[0] => g_m6.IN0
+in[0] => g_m10.IN0
+in[0] => g_m12.IN0
+in[0] => g_m14.IN0
+in[1] => g_m2.IN1
+in[1] => g_m3.IN1
+in[1] => g_m6.IN1
+in[1] => g_m7.IN1
+in[1] => g_m10.IN1
+in[1] => g_m11.IN1
+in[1] => g_m14.IN1
+in[1] => g_m15.IN1
+in[1] => g_m0.IN1
+in[1] => g_m1.IN1
+in[1] => g_m4.IN1
+in[1] => g_m5.IN1
+in[1] => g_m9.IN1
+in[1] => g_m12.IN1
+in[1] => g_m13.IN1
+in[2] => g_m4.IN2
+in[2] => g_m5.IN2
+in[2] => g_m6.IN2
+in[2] => g_m7.IN2
+in[2] => g_m12.IN2
+in[2] => g_m13.IN2
+in[2] => g_m14.IN2
+in[2] => g_m15.IN2
+in[2] => g_m0.IN2
+in[2] => g_m1.IN2
+in[2] => g_m2.IN2
+in[2] => g_m3.IN2
+in[2] => g_m9.IN2
+in[2] => g_m10.IN2
+in[2] => g_m11.IN2
+in[3] => g_m9.IN3
+in[3] => g_m10.IN3
+in[3] => g_m11.IN3
+in[3] => g_m12.IN3
+in[3] => g_m13.IN3
+in[3] => g_m14.IN3
+in[3] => g_m15.IN3
+in[3] => g_m0.IN3
+in[3] => g_m1.IN3
+in[3] => g_m2.IN3
+in[3] => g_m3.IN3
+in[3] => g_m4.IN3
+in[3] => g_m5.IN3
+in[3] => g_m6.IN3
+in[3] => g_m7.IN3
+seg[0] <= g_sega.DB_MAX_OUTPUT_PORT_TYPE
+seg[1] <= g_segb.DB_MAX_OUTPUT_PORT_TYPE
+seg[2] <= g_segc.DB_MAX_OUTPUT_PORT_TYPE
+seg[3] <= g_segd.DB_MAX_OUTPUT_PORT_TYPE
+seg[4] <= g_sege.DB_MAX_OUTPUT_PORT_TYPE
+seg[5] <= g_segf.DB_MAX_OUTPUT_PORT_TYPE
+seg[6] <= g_segg.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|neander_top|bcd_7seg:disp_ac_baixo
+in[0] => g_m1.IN0
+in[0] => g_m3.IN0
+in[0] => g_m5.IN0
+in[0] => g_m7.IN0
+in[0] => g_m9.IN0
+in[0] => g_m11.IN0
+in[0] => g_m13.IN0
+in[0] => g_m15.IN0
+in[0] => g_m0.IN0
+in[0] => g_m2.IN0
+in[0] => g_m4.IN0
+in[0] => g_m6.IN0
+in[0] => g_m10.IN0
+in[0] => g_m12.IN0
+in[0] => g_m14.IN0
+in[1] => g_m2.IN1
+in[1] => g_m3.IN1
+in[1] => g_m6.IN1
+in[1] => g_m7.IN1
+in[1] => g_m10.IN1
+in[1] => g_m11.IN1
+in[1] => g_m14.IN1
+in[1] => g_m15.IN1
+in[1] => g_m0.IN1
+in[1] => g_m1.IN1
+in[1] => g_m4.IN1
+in[1] => g_m5.IN1
+in[1] => g_m9.IN1
+in[1] => g_m12.IN1
+in[1] => g_m13.IN1
+in[2] => g_m4.IN2
+in[2] => g_m5.IN2
+in[2] => g_m6.IN2
+in[2] => g_m7.IN2
+in[2] => g_m12.IN2
+in[2] => g_m13.IN2
+in[2] => g_m14.IN2
+in[2] => g_m15.IN2
+in[2] => g_m0.IN2
+in[2] => g_m1.IN2
+in[2] => g_m2.IN2
+in[2] => g_m3.IN2
+in[2] => g_m9.IN2
+in[2] => g_m10.IN2
+in[2] => g_m11.IN2
+in[3] => g_m9.IN3
+in[3] => g_m10.IN3
+in[3] => g_m11.IN3
+in[3] => g_m12.IN3
+in[3] => g_m13.IN3
+in[3] => g_m14.IN3
+in[3] => g_m15.IN3
+in[3] => g_m0.IN3
+in[3] => g_m1.IN3
+in[3] => g_m2.IN3
+in[3] => g_m3.IN3
+in[3] => g_m4.IN3
+in[3] => g_m5.IN3
+in[3] => g_m6.IN3
+in[3] => g_m7.IN3
+seg[0] <= g_sega.DB_MAX_OUTPUT_PORT_TYPE
+seg[1] <= g_segb.DB_MAX_OUTPUT_PORT_TYPE
+seg[2] <= g_segc.DB_MAX_OUTPUT_PORT_TYPE
+seg[3] <= g_segd.DB_MAX_OUTPUT_PORT_TYPE
+seg[4] <= g_sege.DB_MAX_OUTPUT_PORT_TYPE
+seg[5] <= g_segf.DB_MAX_OUTPUT_PORT_TYPE
+seg[6] <= g_segg.DB_MAX_OUTPUT_PORT_TYPE
+
+

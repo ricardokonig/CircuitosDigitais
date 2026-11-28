@@ -1,0 +1,581 @@
+Analysis & Synthesis report for neander_top
+Fri Nov 27 21:05:17 2026
+Quartus II 32-bit Version 13.0.1 Build 232 06/12/2013 Service Pack 1 SJ Web Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Analysis & Synthesis Summary
+  3. Analysis & Synthesis Settings
+  4. Parallel Compilation
+  5. Analysis & Synthesis Source Files Read
+  6. Analysis & Synthesis Resource Usage Summary
+  7. Analysis & Synthesis Resource Utilization by Entity
+  8. Registers Removed During Synthesis
+  9. General Register Statistics
+ 10. Inverted Register Statistics
+ 11. Multiplexer Restructuring Statistics (Restructuring Performed)
+ 12. Parameter Settings for User Entity Instance: Top-level Entity: |neander_top
+ 13. Port Connectivity Checks: "reg_ri:u_ri"
+ 14. Port Connectivity Checks: "pc:u_pc|pc_slice:bit7"
+ 15. Port Connectivity Checks: "controle_top:u_controle"
+ 16. Elapsed Time Per Partition
+ 17. Analysis & Synthesis Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 1991-2013 Altera Corporation
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and its AMPP partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, Altera MegaCore Function License 
+Agreement, or other applicable license agreement, including, 
+without limitation, that your use is for the sole purpose of 
+programming logic devices manufactured by Altera and sold by 
+Altera or its authorized distributors.  Please refer to the 
+applicable agreement for further details.
+
+
+
++--------------------------------------------------------------------------------------+
+; Analysis & Synthesis Summary                                                         ;
++------------------------------------+-------------------------------------------------+
+; Analysis & Synthesis Status        ; Successful - Fri Nov 27 21:05:17 2026           ;
+; Quartus II 32-bit Version          ; 13.0.1 Build 232 06/12/2013 SP 1 SJ Web Edition ;
+; Revision Name                      ; neander_top                                     ;
+; Top-level Entity Name              ; neander_top                                     ;
+; Family                             ; Cyclone III                                     ;
+; Total logic elements               ; 180                                             ;
+;     Total combinational functions  ; 176                                             ;
+;     Dedicated logic registers      ; 69                                              ;
+; Total registers                    ; 69                                              ;
+; Total pins                         ; 35                                              ;
+; Total virtual pins                 ; 0                                               ;
+; Total memory bits                  ; 0                                               ;
+; Embedded Multiplier 9-bit elements ; 0                                               ;
+; Total PLLs                         ; 0                                               ;
++------------------------------------+-------------------------------------------------+
+
+
++----------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Settings                                                                                        ;
++----------------------------------------------------------------------------+--------------------+--------------------+
+; Option                                                                     ; Setting            ; Default Value      ;
++----------------------------------------------------------------------------+--------------------+--------------------+
+; Device                                                                     ; EP3C16F484C6       ;                    ;
+; Top-level entity name                                                      ; neander_top        ; neander_top        ;
+; Family name                                                                ; Cyclone III        ; Cyclone IV GX      ;
+; Use smart compilation                                                      ; Off                ; Off                ;
+; Enable parallel Assembler and TimeQuest Timing Analyzer during compilation ; On                 ; On                 ;
+; Enable compact report table                                                ; Off                ; Off                ;
+; Restructure Multiplexers                                                   ; Auto               ; Auto               ;
+; Create Debugging Nodes for IP Cores                                        ; Off                ; Off                ;
+; Preserve fewer node names                                                  ; On                 ; On                 ;
+; Disable OpenCore Plus hardware evaluation                                  ; Off                ; Off                ;
+; Verilog Version                                                            ; Verilog_2001       ; Verilog_2001       ;
+; VHDL Version                                                               ; VHDL_1993          ; VHDL_1993          ;
+; State Machine Processing                                                   ; Auto               ; Auto               ;
+; Safe State Machine                                                         ; Off                ; Off                ;
+; Extract Verilog State Machines                                             ; On                 ; On                 ;
+; Extract VHDL State Machines                                                ; On                 ; On                 ;
+; Ignore Verilog initial constructs                                          ; Off                ; Off                ;
+; Iteration limit for constant Verilog loops                                 ; 5000               ; 5000               ;
+; Iteration limit for non-constant Verilog loops                             ; 250                ; 250                ;
+; Add Pass-Through Logic to Inferred RAMs                                    ; On                 ; On                 ;
+; Infer RAMs from Raw Logic                                                  ; On                 ; On                 ;
+; Parallel Synthesis                                                         ; On                 ; On                 ;
+; DSP Block Balancing                                                        ; Auto               ; Auto               ;
+; NOT Gate Push-Back                                                         ; On                 ; On                 ;
+; Power-Up Don't Care                                                        ; On                 ; On                 ;
+; Remove Redundant Logic Cells                                               ; Off                ; Off                ;
+; Remove Duplicate Registers                                                 ; On                 ; On                 ;
+; Ignore CARRY Buffers                                                       ; Off                ; Off                ;
+; Ignore CASCADE Buffers                                                     ; Off                ; Off                ;
+; Ignore GLOBAL Buffers                                                      ; Off                ; Off                ;
+; Ignore ROW GLOBAL Buffers                                                  ; Off                ; Off                ;
+; Ignore LCELL Buffers                                                       ; Off                ; Off                ;
+; Ignore SOFT Buffers                                                        ; On                 ; On                 ;
+; Limit AHDL Integers to 32 Bits                                             ; Off                ; Off                ;
+; Optimization Technique                                                     ; Balanced           ; Balanced           ;
+; Carry Chain Length                                                         ; 70                 ; 70                 ;
+; Auto Carry Chains                                                          ; On                 ; On                 ;
+; Auto Open-Drain Pins                                                       ; On                 ; On                 ;
+; Perform WYSIWYG Primitive Resynthesis                                      ; Off                ; Off                ;
+; Auto ROM Replacement                                                       ; On                 ; On                 ;
+; Auto RAM Replacement                                                       ; On                 ; On                 ;
+; Auto DSP Block Replacement                                                 ; On                 ; On                 ;
+; Auto Shift Register Replacement                                            ; Auto               ; Auto               ;
+; Allow Shift Register Merging across Hierarchies                            ; Auto               ; Auto               ;
+; Auto Clock Enable Replacement                                              ; On                 ; On                 ;
+; Strict RAM Replacement                                                     ; Off                ; Off                ;
+; Allow Synchronous Control Signals                                          ; On                 ; On                 ;
+; Force Use of Synchronous Clear Signals                                     ; Off                ; Off                ;
+; Auto RAM Block Balancing                                                   ; On                 ; On                 ;
+; Auto RAM to Logic Cell Conversion                                          ; Off                ; Off                ;
+; Auto Resource Sharing                                                      ; Off                ; Off                ;
+; Allow Any RAM Size For Recognition                                         ; Off                ; Off                ;
+; Allow Any ROM Size For Recognition                                         ; Off                ; Off                ;
+; Allow Any Shift Register Size For Recognition                              ; Off                ; Off                ;
+; Use LogicLock Constraints during Resource Balancing                        ; On                 ; On                 ;
+; Ignore translate_off and synthesis_off directives                          ; Off                ; Off                ;
+; Timing-Driven Synthesis                                                    ; On                 ; On                 ;
+; Report Parameter Settings                                                  ; On                 ; On                 ;
+; Report Source Assignments                                                  ; On                 ; On                 ;
+; Report Connectivity Checks                                                 ; On                 ; On                 ;
+; Ignore Maximum Fan-Out Assignments                                         ; Off                ; Off                ;
+; Synchronization Register Chain Length                                      ; 2                  ; 2                  ;
+; PowerPlay Power Optimization                                               ; Normal compilation ; Normal compilation ;
+; HDL message level                                                          ; Level2             ; Level2             ;
+; Suppress Register Optimization Related Messages                            ; Off                ; Off                ;
+; Number of Removed Registers Reported in Synthesis Report                   ; 5000               ; 5000               ;
+; Number of Swept Nodes Reported in Synthesis Report                         ; 5000               ; 5000               ;
+; Number of Inverted Registers Reported in Synthesis Report                  ; 100                ; 100                ;
+; Clock MUX Protection                                                       ; On                 ; On                 ;
+; Auto Gated Clock Conversion                                                ; Off                ; Off                ;
+; Block Design Naming                                                        ; Auto               ; Auto               ;
+; SDC constraint protection                                                  ; Off                ; Off                ;
+; Synthesis Effort                                                           ; Auto               ; Auto               ;
+; Shift Register Replacement - Allow Asynchronous Clear Signal               ; On                 ; On                 ;
+; Pre-Mapping Resynthesis Optimization                                       ; Off                ; Off                ;
+; Analysis & Synthesis Message Level                                         ; Medium             ; Medium             ;
+; Disable Register Merging Across Hierarchies                                ; Auto               ; Auto               ;
+; Resource Aware Inference For Block RAM                                     ; On                 ; On                 ;
+; Synthesis Seed                                                             ; 1                  ; 1                  ;
++----------------------------------------------------------------------------+--------------------+--------------------+
+
+
+Parallel compilation was disabled, but you have multiple processors available. Enable parallel compilation to reduce compilation time.
++-------------------------------------+
+; Parallel Compilation                ;
++----------------------------+--------+
+; Processors                 ; Number ;
++----------------------------+--------+
+; Number detected on machine ; 12     ;
+; Maximum allowed            ; 1      ;
++----------------------------+--------+
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Source Files Read                                                                                                                ;
++----------------------------------+-----------------+------------------------------+---------------------------------------------------------+---------+
+; File Name with User-Entered Path ; Used in Netlist ; File Type                    ; File Name with Absolute Path                            ; Library ;
++----------------------------------+-----------------+------------------------------+---------------------------------------------------------+---------+
+; bcd_7seg.v                       ; yes             ; User Verilog HDL File        ; /home/schons/Documentos/facul/CD/gpt/bcd_7seg.v         ;         ;
+; codificador_ula.v                ; yes             ; User Verilog HDL File        ; /home/schons/Documentos/facul/CD/gpt/codificador_ula.v  ;         ;
+; controle_top.v                   ; yes             ; User Verilog HDL File        ; /home/schons/Documentos/facul/CD/gpt/controle_top.v     ;         ;
+; decod_inst.v                     ; yes             ; User Verilog HDL File        ; /home/schons/Documentos/facul/CD/gpt/decod_inst.v       ;         ;
+; divisor_clock.v                  ; yes             ; User Verilog HDL File        ; /home/schons/Documentos/facul/CD/gpt/divisor_clock.v    ;         ;
+; ffd.v                            ; yes             ; User Verilog HDL File        ; /home/schons/Documentos/facul/CD/gpt/ffd.v              ;         ;
+; memoria.v                        ; yes             ; User Verilog HDL File        ; /home/schons/Documentos/facul/CD/gpt/memoria.v          ;         ;
+; mux2x1_8b.v                      ; yes             ; User Verilog HDL File        ; /home/schons/Documentos/facul/CD/gpt/mux2x1_8b.v        ;         ;
+; pc.v                             ; yes             ; User Verilog HDL File        ; /home/schons/Documentos/facul/CD/gpt/pc.v               ;         ;
+; reg8.v                           ; yes             ; User Verilog HDL File        ; /home/schons/Documentos/facul/CD/gpt/reg8.v             ;         ;
+; reg_ac.v                         ; yes             ; User Verilog HDL File        ; /home/schons/Documentos/facul/CD/gpt/reg_ac.v           ;         ;
+; reg_flags.v                      ; yes             ; User Verilog HDL File        ; /home/schons/Documentos/facul/CD/gpt/reg_flags.v        ;         ;
+; reg_rdm.v                        ; yes             ; User Verilog HDL File        ; /home/schons/Documentos/facul/CD/gpt/reg_rdm.v          ;         ;
+; reg_rem.v                        ; yes             ; User Verilog HDL File        ; /home/schons/Documentos/facul/CD/gpt/reg_rem.v          ;         ;
+; reg_ri.v                         ; yes             ; User Verilog HDL File        ; /home/schons/Documentos/facul/CD/gpt/reg_ri.v           ;         ;
+; run_step_mode.v                  ; yes             ; User Verilog HDL File        ; /home/schons/Documentos/facul/CD/gpt/run_step_mode.v    ;         ;
+; temporizador.v                   ; yes             ; User Verilog HDL File        ; /home/schons/Documentos/facul/CD/gpt/temporizador.v     ;         ;
+; ula.v                            ; yes             ; User Verilog HDL File        ; /home/schons/Documentos/facul/CD/gpt/ula.v              ;         ;
+; unidade_controle.v               ; yes             ; User Verilog HDL File        ; /home/schons/Documentos/facul/CD/gpt/unidade_controle.v ;         ;
+; neander_top.v                    ; yes             ; Auto-Found Verilog HDL File  ; /home/schons/Documentos/facul/CD/gpt/neander_top.v      ;         ;
++----------------------------------+-----------------+------------------------------+---------------------------------------------------------+---------+
+
+
++-----------------------------------------------------------+
+; Analysis & Synthesis Resource Usage Summary               ;
++---------------------------------------------+-------------+
+; Resource                                    ; Usage       ;
++---------------------------------------------+-------------+
+; Estimated Total logic elements              ; 180         ;
+;                                             ;             ;
+; Total combinational functions               ; 176         ;
+; Logic element usage by number of LUT inputs ;             ;
+;     -- 4 input functions                    ; 114         ;
+;     -- 3 input functions                    ; 23          ;
+;     -- <=2 input functions                  ; 39          ;
+;                                             ;             ;
+; Logic elements by mode                      ;             ;
+;     -- normal mode                          ; 169         ;
+;     -- arithmetic mode                      ; 7           ;
+;                                             ;             ;
+; Total registers                             ; 69          ;
+;     -- Dedicated logic registers            ; 69          ;
+;     -- I/O registers                        ; 0           ;
+;                                             ;             ;
+; I/O pins                                    ; 35          ;
+; Embedded Multiplier 9-bit elements          ; 0           ;
+; Maximum fan-out node                        ; rst_n~input ;
+; Maximum fan-out                             ; 69          ;
+; Total fan-out                               ; 889         ;
+; Average fan-out                             ; 2.82        ;
++---------------------------------------------+-------------+
+
+
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Resource Utilization by Entity                                                                                                                                                                                          ;
++---------------------------------------+-------------------+--------------+-------------+--------------+---------+-----------+------+--------------+---------------------------------------------------------------------------+--------------+
+; Compilation Hierarchy Node            ; LC Combinationals ; LC Registers ; Memory Bits ; DSP Elements ; DSP 9x9 ; DSP 18x18 ; Pins ; Virtual Pins ; Full Hierarchy Name                                                       ; Library Name ;
++---------------------------------------+-------------------+--------------+-------------+--------------+---------+-----------+------+--------------+---------------------------------------------------------------------------+--------------+
+; |neander_top                          ; 176 (1)           ; 69 (0)       ; 0           ; 0            ; 0       ; 0         ; 35   ; 0            ; |neander_top                                                              ; work         ;
+;    |bcd_7seg:disp_ac_alto|            ; 7 (7)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|bcd_7seg:disp_ac_alto                                        ; work         ;
+;    |bcd_7seg:disp_ac_baixo|           ; 7 (7)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|bcd_7seg:disp_ac_baixo                                       ; work         ;
+;    |bcd_7seg:disp_pc_alto|            ; 7 (7)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|bcd_7seg:disp_pc_alto                                        ; work         ;
+;    |bcd_7seg:disp_pc_baixo|           ; 7 (7)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|bcd_7seg:disp_pc_baixo                                       ; work         ;
+;    |controle_top:u_controle|          ; 36 (0)            ; 8 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|controle_top:u_controle                                      ; work         ;
+;       |codificador_ula:u_cod_ula|     ; 4 (4)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|controle_top:u_controle|codificador_ula:u_cod_ula            ; work         ;
+;       |decod_inst:u_decod|            ; 5 (5)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|controle_top:u_controle|decod_inst:u_decod                   ; work         ;
+;       |temporizador:u_temp|           ; 11 (11)           ; 8 (1)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|controle_top:u_controle|temporizador:u_temp                  ; work         ;
+;          |ffd:ff1|                    ; 0 (0)             ; 1 (1)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|controle_top:u_controle|temporizador:u_temp|ffd:ff1          ; work         ;
+;          |ffd:ff2|                    ; 0 (0)             ; 1 (1)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|controle_top:u_controle|temporizador:u_temp|ffd:ff2          ; work         ;
+;          |ffd:ff3|                    ; 0 (0)             ; 1 (1)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|controle_top:u_controle|temporizador:u_temp|ffd:ff3          ; work         ;
+;          |ffd:ff4|                    ; 0 (0)             ; 1 (1)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|controle_top:u_controle|temporizador:u_temp|ffd:ff4          ; work         ;
+;          |ffd:ff5|                    ; 0 (0)             ; 1 (1)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|controle_top:u_controle|temporizador:u_temp|ffd:ff5          ; work         ;
+;          |ffd:ff6|                    ; 0 (0)             ; 1 (1)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|controle_top:u_controle|temporizador:u_temp|ffd:ff6          ; work         ;
+;          |ffd:ff7|                    ; 0 (0)             ; 1 (1)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|controle_top:u_controle|temporizador:u_temp|ffd:ff7          ; work         ;
+;       |unidade_controle:u_uc|         ; 16 (16)           ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|controle_top:u_controle|unidade_controle:u_uc                ; work         ;
+;    |divisor_clock:u_divisor|          ; 24 (0)            ; 24 (0)       ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|divisor_clock:u_divisor                                      ; work         ;
+;       |div_8stages:b1|                ; 8 (0)             ; 8 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|divisor_clock:u_divisor|div_8stages:b1                       ; work         ;
+;          |div_stage:s0|               ; 1 (0)             ; 1 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|divisor_clock:u_divisor|div_8stages:b1|div_stage:s0          ; work         ;
+;             |ffd:u_ff|                ; 1 (1)             ; 1 (1)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|divisor_clock:u_divisor|div_8stages:b1|div_stage:s0|ffd:u_ff ; work         ;
+;          |div_stage:s1|               ; 1 (0)             ; 1 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|divisor_clock:u_divisor|div_8stages:b1|div_stage:s1          ; work         ;
+;             |ffd:u_ff|                ; 1 (1)             ; 1 (1)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|divisor_clock:u_divisor|div_8stages:b1|div_stage:s1|ffd:u_ff ; work         ;
+;          |div_stage:s2|               ; 1 (0)             ; 1 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|divisor_clock:u_divisor|div_8stages:b1|div_stage:s2          ; work         ;
+;             |ffd:u_ff|                ; 1 (1)             ; 1 (1)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|divisor_clock:u_divisor|div_8stages:b1|div_stage:s2|ffd:u_ff ; work         ;
+;          |div_stage:s3|               ; 1 (0)             ; 1 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|divisor_clock:u_divisor|div_8stages:b1|div_stage:s3          ; work         ;
+;             |ffd:u_ff|                ; 1 (1)             ; 1 (1)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|divisor_clock:u_divisor|div_8stages:b1|div_stage:s3|ffd:u_ff ; work         ;
+;          |div_stage:s4|               ; 1 (0)             ; 1 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|divisor_clock:u_divisor|div_8stages:b1|div_stage:s4          ; work         ;
+;             |ffd:u_ff|                ; 1 (1)             ; 1 (1)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|divisor_clock:u_divisor|div_8stages:b1|div_stage:s4|ffd:u_ff ; work         ;
+;          |div_stage:s5|               ; 1 (0)             ; 1 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|divisor_clock:u_divisor|div_8stages:b1|div_stage:s5          ; work         ;
+;             |ffd:u_ff|                ; 1 (1)             ; 1 (1)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|divisor_clock:u_divisor|div_8stages:b1|div_stage:s5|ffd:u_ff ; work         ;
+;          |div_stage:s6|               ; 1 (0)             ; 1 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|divisor_clock:u_divisor|div_8stages:b1|div_stage:s6          ; work         ;
+;             |ffd:u_ff|                ; 1 (1)             ; 1 (1)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|divisor_clock:u_divisor|div_8stages:b1|div_stage:s6|ffd:u_ff ; work         ;
+;          |div_stage:s7|               ; 1 (0)             ; 1 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|divisor_clock:u_divisor|div_8stages:b1|div_stage:s7          ; work         ;
+;             |ffd:u_ff|                ; 1 (1)             ; 1 (1)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|divisor_clock:u_divisor|div_8stages:b1|div_stage:s7|ffd:u_ff ; work         ;
+;       |div_8stages:b2|                ; 8 (0)             ; 8 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|divisor_clock:u_divisor|div_8stages:b2                       ; work         ;
+;          |div_stage:s0|               ; 1 (0)             ; 1 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|divisor_clock:u_divisor|div_8stages:b2|div_stage:s0          ; work         ;
+;             |ffd:u_ff|                ; 1 (1)             ; 1 (1)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|divisor_clock:u_divisor|div_8stages:b2|div_stage:s0|ffd:u_ff ; work         ;
+;          |div_stage:s1|               ; 1 (0)             ; 1 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|divisor_clock:u_divisor|div_8stages:b2|div_stage:s1          ; work         ;
+;             |ffd:u_ff|                ; 1 (1)             ; 1 (1)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|divisor_clock:u_divisor|div_8stages:b2|div_stage:s1|ffd:u_ff ; work         ;
+;          |div_stage:s2|               ; 1 (0)             ; 1 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|divisor_clock:u_divisor|div_8stages:b2|div_stage:s2          ; work         ;
+;             |ffd:u_ff|                ; 1 (1)             ; 1 (1)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|divisor_clock:u_divisor|div_8stages:b2|div_stage:s2|ffd:u_ff ; work         ;
+;          |div_stage:s3|               ; 1 (0)             ; 1 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|divisor_clock:u_divisor|div_8stages:b2|div_stage:s3          ; work         ;
+;             |ffd:u_ff|                ; 1 (1)             ; 1 (1)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|divisor_clock:u_divisor|div_8stages:b2|div_stage:s3|ffd:u_ff ; work         ;
+;          |div_stage:s4|               ; 1 (0)             ; 1 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|divisor_clock:u_divisor|div_8stages:b2|div_stage:s4          ; work         ;
+;             |ffd:u_ff|                ; 1 (1)             ; 1 (1)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|divisor_clock:u_divisor|div_8stages:b2|div_stage:s4|ffd:u_ff ; work         ;
+;          |div_stage:s5|               ; 1 (0)             ; 1 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|divisor_clock:u_divisor|div_8stages:b2|div_stage:s5          ; work         ;
+;             |ffd:u_ff|                ; 1 (1)             ; 1 (1)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|divisor_clock:u_divisor|div_8stages:b2|div_stage:s5|ffd:u_ff ; work         ;
+;          |div_stage:s6|               ; 1 (0)             ; 1 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|divisor_clock:u_divisor|div_8stages:b2|div_stage:s6          ; work         ;
+;             |ffd:u_ff|                ; 1 (1)             ; 1 (1)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|divisor_clock:u_divisor|div_8stages:b2|div_stage:s6|ffd:u_ff ; work         ;
+;          |div_stage:s7|               ; 1 (0)             ; 1 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|divisor_clock:u_divisor|div_8stages:b2|div_stage:s7          ; work         ;
+;             |ffd:u_ff|                ; 1 (1)             ; 1 (1)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|divisor_clock:u_divisor|div_8stages:b2|div_stage:s7|ffd:u_ff ; work         ;
+;       |div_8stages:b3|                ; 8 (0)             ; 8 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|divisor_clock:u_divisor|div_8stages:b3                       ; work         ;
+;          |div_stage:s0|               ; 1 (0)             ; 1 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|divisor_clock:u_divisor|div_8stages:b3|div_stage:s0          ; work         ;
+;             |ffd:u_ff|                ; 1 (1)             ; 1 (1)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|divisor_clock:u_divisor|div_8stages:b3|div_stage:s0|ffd:u_ff ; work         ;
+;          |div_stage:s1|               ; 1 (0)             ; 1 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|divisor_clock:u_divisor|div_8stages:b3|div_stage:s1          ; work         ;
+;             |ffd:u_ff|                ; 1 (1)             ; 1 (1)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|divisor_clock:u_divisor|div_8stages:b3|div_stage:s1|ffd:u_ff ; work         ;
+;          |div_stage:s2|               ; 1 (0)             ; 1 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|divisor_clock:u_divisor|div_8stages:b3|div_stage:s2          ; work         ;
+;             |ffd:u_ff|                ; 1 (1)             ; 1 (1)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|divisor_clock:u_divisor|div_8stages:b3|div_stage:s2|ffd:u_ff ; work         ;
+;          |div_stage:s3|               ; 1 (0)             ; 1 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|divisor_clock:u_divisor|div_8stages:b3|div_stage:s3          ; work         ;
+;             |ffd:u_ff|                ; 1 (1)             ; 1 (1)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|divisor_clock:u_divisor|div_8stages:b3|div_stage:s3|ffd:u_ff ; work         ;
+;          |div_stage:s4|               ; 1 (0)             ; 1 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|divisor_clock:u_divisor|div_8stages:b3|div_stage:s4          ; work         ;
+;             |ffd:u_ff|                ; 1 (1)             ; 1 (1)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|divisor_clock:u_divisor|div_8stages:b3|div_stage:s4|ffd:u_ff ; work         ;
+;          |div_stage:s5|               ; 1 (0)             ; 1 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|divisor_clock:u_divisor|div_8stages:b3|div_stage:s5          ; work         ;
+;             |ffd:u_ff|                ; 1 (1)             ; 1 (1)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|divisor_clock:u_divisor|div_8stages:b3|div_stage:s5|ffd:u_ff ; work         ;
+;          |div_stage:s6|               ; 1 (0)             ; 1 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|divisor_clock:u_divisor|div_8stages:b3|div_stage:s6          ; work         ;
+;             |ffd:u_ff|                ; 1 (1)             ; 1 (1)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|divisor_clock:u_divisor|div_8stages:b3|div_stage:s6|ffd:u_ff ; work         ;
+;          |div_stage:s7|               ; 1 (0)             ; 1 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|divisor_clock:u_divisor|div_8stages:b3|div_stage:s7          ; work         ;
+;             |ffd:u_ff|                ; 1 (1)             ; 1 (1)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|divisor_clock:u_divisor|div_8stages:b3|div_stage:s7|ffd:u_ff ; work         ;
+;    |memoria:u_mem|                    ; 7 (7)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|memoria:u_mem                                                ; work         ;
+;    |pc:u_pc|                          ; 22 (0)            ; 8 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|pc:u_pc                                                      ; work         ;
+;       |pc_slice:bit0|                 ; 1 (1)             ; 1 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|pc:u_pc|pc_slice:bit0                                        ; work         ;
+;          |ffd:u_ffd|                  ; 0 (0)             ; 1 (1)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|pc:u_pc|pc_slice:bit0|ffd:u_ffd                              ; work         ;
+;       |pc_slice:bit1|                 ; 3 (3)             ; 1 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|pc:u_pc|pc_slice:bit1                                        ; work         ;
+;          |ffd:u_ffd|                  ; 0 (0)             ; 1 (1)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|pc:u_pc|pc_slice:bit1|ffd:u_ffd                              ; work         ;
+;       |pc_slice:bit2|                 ; 3 (3)             ; 1 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|pc:u_pc|pc_slice:bit2                                        ; work         ;
+;          |ffd:u_ffd|                  ; 0 (0)             ; 1 (1)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|pc:u_pc|pc_slice:bit2|ffd:u_ffd                              ; work         ;
+;       |pc_slice:bit3|                 ; 4 (4)             ; 1 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|pc:u_pc|pc_slice:bit3                                        ; work         ;
+;          |ffd:u_ffd|                  ; 0 (0)             ; 1 (1)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|pc:u_pc|pc_slice:bit3|ffd:u_ffd                              ; work         ;
+;       |pc_slice:bit4|                 ; 2 (2)             ; 1 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|pc:u_pc|pc_slice:bit4                                        ; work         ;
+;          |ffd:u_ffd|                  ; 0 (0)             ; 1 (1)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|pc:u_pc|pc_slice:bit4|ffd:u_ffd                              ; work         ;
+;       |pc_slice:bit5|                 ; 3 (3)             ; 1 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|pc:u_pc|pc_slice:bit5                                        ; work         ;
+;          |ffd:u_ffd|                  ; 0 (0)             ; 1 (1)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|pc:u_pc|pc_slice:bit5|ffd:u_ffd                              ; work         ;
+;       |pc_slice:bit6|                 ; 3 (3)             ; 1 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|pc:u_pc|pc_slice:bit6                                        ; work         ;
+;          |ffd:u_ffd|                  ; 0 (0)             ; 1 (1)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|pc:u_pc|pc_slice:bit6|ffd:u_ffd                              ; work         ;
+;       |pc_slice:bit7|                 ; 3 (3)             ; 1 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|pc:u_pc|pc_slice:bit7                                        ; work         ;
+;          |ffd:u_ffd|                  ; 0 (0)             ; 1 (1)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|pc:u_pc|pc_slice:bit7|ffd:u_ffd                              ; work         ;
+;    |reg_ac:u_ac|                      ; 0 (0)             ; 8 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|reg_ac:u_ac                                                  ; work         ;
+;       |reg8:u_ac|                     ; 0 (0)             ; 8 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|reg_ac:u_ac|reg8:u_ac                                        ; work         ;
+;          |reg1b:gen_reg8[0].bit_inst| ; 0 (0)             ; 1 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|reg_ac:u_ac|reg8:u_ac|reg1b:gen_reg8[0].bit_inst             ; work         ;
+;             |ffd:u_ff|                ; 0 (0)             ; 1 (1)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|reg_ac:u_ac|reg8:u_ac|reg1b:gen_reg8[0].bit_inst|ffd:u_ff    ; work         ;
+;          |reg1b:gen_reg8[1].bit_inst| ; 0 (0)             ; 1 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|reg_ac:u_ac|reg8:u_ac|reg1b:gen_reg8[1].bit_inst             ; work         ;
+;             |ffd:u_ff|                ; 0 (0)             ; 1 (1)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|reg_ac:u_ac|reg8:u_ac|reg1b:gen_reg8[1].bit_inst|ffd:u_ff    ; work         ;
+;          |reg1b:gen_reg8[2].bit_inst| ; 0 (0)             ; 1 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|reg_ac:u_ac|reg8:u_ac|reg1b:gen_reg8[2].bit_inst             ; work         ;
+;             |ffd:u_ff|                ; 0 (0)             ; 1 (1)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|reg_ac:u_ac|reg8:u_ac|reg1b:gen_reg8[2].bit_inst|ffd:u_ff    ; work         ;
+;          |reg1b:gen_reg8[3].bit_inst| ; 0 (0)             ; 1 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|reg_ac:u_ac|reg8:u_ac|reg1b:gen_reg8[3].bit_inst             ; work         ;
+;             |ffd:u_ff|                ; 0 (0)             ; 1 (1)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|reg_ac:u_ac|reg8:u_ac|reg1b:gen_reg8[3].bit_inst|ffd:u_ff    ; work         ;
+;          |reg1b:gen_reg8[4].bit_inst| ; 0 (0)             ; 1 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|reg_ac:u_ac|reg8:u_ac|reg1b:gen_reg8[4].bit_inst             ; work         ;
+;             |ffd:u_ff|                ; 0 (0)             ; 1 (1)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|reg_ac:u_ac|reg8:u_ac|reg1b:gen_reg8[4].bit_inst|ffd:u_ff    ; work         ;
+;          |reg1b:gen_reg8[5].bit_inst| ; 0 (0)             ; 1 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|reg_ac:u_ac|reg8:u_ac|reg1b:gen_reg8[5].bit_inst             ; work         ;
+;             |ffd:u_ff|                ; 0 (0)             ; 1 (1)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|reg_ac:u_ac|reg8:u_ac|reg1b:gen_reg8[5].bit_inst|ffd:u_ff    ; work         ;
+;          |reg1b:gen_reg8[6].bit_inst| ; 0 (0)             ; 1 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|reg_ac:u_ac|reg8:u_ac|reg1b:gen_reg8[6].bit_inst             ; work         ;
+;             |ffd:u_ff|                ; 0 (0)             ; 1 (1)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|reg_ac:u_ac|reg8:u_ac|reg1b:gen_reg8[6].bit_inst|ffd:u_ff    ; work         ;
+;          |reg1b:gen_reg8[7].bit_inst| ; 0 (0)             ; 1 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|reg_ac:u_ac|reg8:u_ac|reg1b:gen_reg8[7].bit_inst             ; work         ;
+;             |ffd:u_ff|                ; 0 (0)             ; 1 (1)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|reg_ac:u_ac|reg8:u_ac|reg1b:gen_reg8[7].bit_inst|ffd:u_ff    ; work         ;
+;    |reg_flags:u_flags|                ; 0 (0)             ; 1 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|reg_flags:u_flags                                            ; work         ;
+;       |reg1b:bit_z|                   ; 0 (0)             ; 1 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|reg_flags:u_flags|reg1b:bit_z                                ; work         ;
+;          |ffd:u_ff|                   ; 0 (0)             ; 1 (1)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|reg_flags:u_flags|reg1b:bit_z|ffd:u_ff                       ; work         ;
+;    |reg_rdm:u_rdm|                    ; 13 (0)            ; 8 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|reg_rdm:u_rdm                                                ; work         ;
+;       |reg8:u_rdm|                    ; 13 (0)            ; 8 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|reg_rdm:u_rdm|reg8:u_rdm                                     ; work         ;
+;          |reg1b:gen_reg8[0].bit_inst| ; 3 (3)             ; 1 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|reg_rdm:u_rdm|reg8:u_rdm|reg1b:gen_reg8[0].bit_inst          ; work         ;
+;             |ffd:u_ff|                ; 0 (0)             ; 1 (1)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|reg_rdm:u_rdm|reg8:u_rdm|reg1b:gen_reg8[0].bit_inst|ffd:u_ff ; work         ;
+;          |reg1b:gen_reg8[1].bit_inst| ; 3 (3)             ; 1 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|reg_rdm:u_rdm|reg8:u_rdm|reg1b:gen_reg8[1].bit_inst          ; work         ;
+;             |ffd:u_ff|                ; 0 (0)             ; 1 (1)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|reg_rdm:u_rdm|reg8:u_rdm|reg1b:gen_reg8[1].bit_inst|ffd:u_ff ; work         ;
+;          |reg1b:gen_reg8[2].bit_inst| ; 2 (2)             ; 1 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|reg_rdm:u_rdm|reg8:u_rdm|reg1b:gen_reg8[2].bit_inst          ; work         ;
+;             |ffd:u_ff|                ; 0 (0)             ; 1 (1)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|reg_rdm:u_rdm|reg8:u_rdm|reg1b:gen_reg8[2].bit_inst|ffd:u_ff ; work         ;
+;          |reg1b:gen_reg8[3].bit_inst| ; 1 (1)             ; 1 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|reg_rdm:u_rdm|reg8:u_rdm|reg1b:gen_reg8[3].bit_inst          ; work         ;
+;             |ffd:u_ff|                ; 0 (0)             ; 1 (1)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|reg_rdm:u_rdm|reg8:u_rdm|reg1b:gen_reg8[3].bit_inst|ffd:u_ff ; work         ;
+;          |reg1b:gen_reg8[4].bit_inst| ; 1 (1)             ; 1 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|reg_rdm:u_rdm|reg8:u_rdm|reg1b:gen_reg8[4].bit_inst          ; work         ;
+;             |ffd:u_ff|                ; 0 (0)             ; 1 (1)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|reg_rdm:u_rdm|reg8:u_rdm|reg1b:gen_reg8[4].bit_inst|ffd:u_ff ; work         ;
+;          |reg1b:gen_reg8[5].bit_inst| ; 1 (1)             ; 1 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|reg_rdm:u_rdm|reg8:u_rdm|reg1b:gen_reg8[5].bit_inst          ; work         ;
+;             |ffd:u_ff|                ; 0 (0)             ; 1 (1)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|reg_rdm:u_rdm|reg8:u_rdm|reg1b:gen_reg8[5].bit_inst|ffd:u_ff ; work         ;
+;          |reg1b:gen_reg8[6].bit_inst| ; 1 (1)             ; 1 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|reg_rdm:u_rdm|reg8:u_rdm|reg1b:gen_reg8[6].bit_inst          ; work         ;
+;             |ffd:u_ff|                ; 0 (0)             ; 1 (1)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|reg_rdm:u_rdm|reg8:u_rdm|reg1b:gen_reg8[6].bit_inst|ffd:u_ff ; work         ;
+;          |reg1b:gen_reg8[7].bit_inst| ; 1 (1)             ; 1 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|reg_rdm:u_rdm|reg8:u_rdm|reg1b:gen_reg8[7].bit_inst          ; work         ;
+;             |ffd:u_ff|                ; 0 (0)             ; 1 (1)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|reg_rdm:u_rdm|reg8:u_rdm|reg1b:gen_reg8[7].bit_inst|ffd:u_ff ; work         ;
+;    |reg_rem:u_rem|                    ; 8 (0)             ; 8 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|reg_rem:u_rem                                                ; work         ;
+;       |reg8:u_rem|                    ; 8 (0)             ; 8 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|reg_rem:u_rem|reg8:u_rem                                     ; work         ;
+;          |reg1b:gen_reg8[0].bit_inst| ; 1 (1)             ; 1 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|reg_rem:u_rem|reg8:u_rem|reg1b:gen_reg8[0].bit_inst          ; work         ;
+;             |ffd:u_ff|                ; 0 (0)             ; 1 (1)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|reg_rem:u_rem|reg8:u_rem|reg1b:gen_reg8[0].bit_inst|ffd:u_ff ; work         ;
+;          |reg1b:gen_reg8[1].bit_inst| ; 1 (1)             ; 1 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|reg_rem:u_rem|reg8:u_rem|reg1b:gen_reg8[1].bit_inst          ; work         ;
+;             |ffd:u_ff|                ; 0 (0)             ; 1 (1)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|reg_rem:u_rem|reg8:u_rem|reg1b:gen_reg8[1].bit_inst|ffd:u_ff ; work         ;
+;          |reg1b:gen_reg8[2].bit_inst| ; 1 (1)             ; 1 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|reg_rem:u_rem|reg8:u_rem|reg1b:gen_reg8[2].bit_inst          ; work         ;
+;             |ffd:u_ff|                ; 0 (0)             ; 1 (1)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|reg_rem:u_rem|reg8:u_rem|reg1b:gen_reg8[2].bit_inst|ffd:u_ff ; work         ;
+;          |reg1b:gen_reg8[3].bit_inst| ; 1 (1)             ; 1 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|reg_rem:u_rem|reg8:u_rem|reg1b:gen_reg8[3].bit_inst          ; work         ;
+;             |ffd:u_ff|                ; 0 (0)             ; 1 (1)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|reg_rem:u_rem|reg8:u_rem|reg1b:gen_reg8[3].bit_inst|ffd:u_ff ; work         ;
+;          |reg1b:gen_reg8[4].bit_inst| ; 1 (1)             ; 1 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|reg_rem:u_rem|reg8:u_rem|reg1b:gen_reg8[4].bit_inst          ; work         ;
+;             |ffd:u_ff|                ; 0 (0)             ; 1 (1)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|reg_rem:u_rem|reg8:u_rem|reg1b:gen_reg8[4].bit_inst|ffd:u_ff ; work         ;
+;          |reg1b:gen_reg8[5].bit_inst| ; 1 (1)             ; 1 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|reg_rem:u_rem|reg8:u_rem|reg1b:gen_reg8[5].bit_inst          ; work         ;
+;             |ffd:u_ff|                ; 0 (0)             ; 1 (1)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|reg_rem:u_rem|reg8:u_rem|reg1b:gen_reg8[5].bit_inst|ffd:u_ff ; work         ;
+;          |reg1b:gen_reg8[6].bit_inst| ; 1 (1)             ; 1 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|reg_rem:u_rem|reg8:u_rem|reg1b:gen_reg8[6].bit_inst          ; work         ;
+;             |ffd:u_ff|                ; 0 (0)             ; 1 (1)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|reg_rem:u_rem|reg8:u_rem|reg1b:gen_reg8[6].bit_inst|ffd:u_ff ; work         ;
+;          |reg1b:gen_reg8[7].bit_inst| ; 1 (1)             ; 1 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|reg_rem:u_rem|reg8:u_rem|reg1b:gen_reg8[7].bit_inst          ; work         ;
+;             |ffd:u_ff|                ; 0 (0)             ; 1 (1)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|reg_rem:u_rem|reg8:u_rem|reg1b:gen_reg8[7].bit_inst|ffd:u_ff ; work         ;
+;    |reg_ri:u_ri|                      ; 0 (0)             ; 4 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|reg_ri:u_ri                                                  ; work         ;
+;       |reg8:u_ri|                     ; 0 (0)             ; 4 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|reg_ri:u_ri|reg8:u_ri                                        ; work         ;
+;          |reg1b:gen_reg8[4].bit_inst| ; 0 (0)             ; 1 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|reg_ri:u_ri|reg8:u_ri|reg1b:gen_reg8[4].bit_inst             ; work         ;
+;             |ffd:u_ff|                ; 0 (0)             ; 1 (1)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|reg_ri:u_ri|reg8:u_ri|reg1b:gen_reg8[4].bit_inst|ffd:u_ff    ; work         ;
+;          |reg1b:gen_reg8[5].bit_inst| ; 0 (0)             ; 1 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|reg_ri:u_ri|reg8:u_ri|reg1b:gen_reg8[5].bit_inst             ; work         ;
+;             |ffd:u_ff|                ; 0 (0)             ; 1 (1)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|reg_ri:u_ri|reg8:u_ri|reg1b:gen_reg8[5].bit_inst|ffd:u_ff    ; work         ;
+;          |reg1b:gen_reg8[6].bit_inst| ; 0 (0)             ; 1 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|reg_ri:u_ri|reg8:u_ri|reg1b:gen_reg8[6].bit_inst             ; work         ;
+;             |ffd:u_ff|                ; 0 (0)             ; 1 (1)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|reg_ri:u_ri|reg8:u_ri|reg1b:gen_reg8[6].bit_inst|ffd:u_ff    ; work         ;
+;          |reg1b:gen_reg8[7].bit_inst| ; 0 (0)             ; 1 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|reg_ri:u_ri|reg8:u_ri|reg1b:gen_reg8[7].bit_inst             ; work         ;
+;             |ffd:u_ff|                ; 0 (0)             ; 1 (1)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|reg_ri:u_ri|reg8:u_ri|reg1b:gen_reg8[7].bit_inst|ffd:u_ff    ; work         ;
+;    |run_step_mode:u_run_step|         ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|run_step_mode:u_run_step                                     ; work         ;
+;    |ula:u_ula|                        ; 36 (36)           ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |neander_top|ula:u_ula                                                    ; work         ;
++---------------------------------------+-------------------+--------------+-------------+--------------+---------+-----------+------+--------------+---------------------------------------------------------------------------+--------------+
+Note: For table entries with two numbers listed, the numbers in parentheses indicate the number of resources of the given type used by the specific entity alone. The numbers listed outside of parentheses indicate the total resources of the given type used by the specific entity and all of its sub-entities in the hierarchy.
+
+
++--------------------------------------------------------------------------------------------------------------------+
+; Registers Removed During Synthesis                                                                                 ;
++------------------------------------------+-------------------------------------------------------------------------+
+; Register name                            ; Reason for Removal                                                      ;
++------------------------------------------+-------------------------------------------------------------------------+
+; reg_flags:u_flags|reg1b:bit_n|ffd:u_ff|q ; Merged with reg_ac:u_ac|reg8:u_ac|reg1b:gen_reg8[7].bit_inst|ffd:u_ff|q ;
+; Total Number of Removed Registers = 1    ;                                                                         ;
++------------------------------------------+-------------------------------------------------------------------------+
+
+
++------------------------------------------------------+
+; General Register Statistics                          ;
++----------------------------------------------+-------+
+; Statistic                                    ; Value ;
++----------------------------------------------+-------+
+; Total registers                              ; 69    ;
+; Number of registers using Synchronous Clear  ; 0     ;
+; Number of registers using Synchronous Load   ; 0     ;
+; Number of registers using Asynchronous Clear ; 69    ;
+; Number of registers using Asynchronous Load  ; 0     ;
+; Number of registers using Clock Enable       ; 37    ;
+; Number of registers using Preset             ; 0     ;
++----------------------------------------------+-------+
+
+
++--------------------------------------------------------------+
+; Inverted Register Statistics                                 ;
++----------------------------------------------------+---------+
+; Inverted Register                                  ; Fan out ;
++----------------------------------------------------+---------+
+; controle_top:u_controle|temporizador:u_temp|reg_t0 ; 2       ;
+; Total number of inverted registers = 1             ;         ;
++----------------------------------------------------+---------+
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Multiplexer Restructuring Statistics (Restructuring Performed)                                                                                                                            ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+-----------------------------------------------------------------------------+
+; Multiplexer Inputs ; Bus Width ; Baseline Area ; Area if Restructured ; Saving if Restructured ; Registered ; Example Multiplexer Output                                                  ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+-----------------------------------------------------------------------------+
+; 3:1                ; 8 bits    ; 16 LEs        ; 8 LEs                ; 8 LEs                  ; Yes        ; |neander_top|reg_rdm:u_rdm|reg8:u_rdm|reg1b:gen_reg8[7].bit_inst|ffd:u_ff|q ;
+; 3:1                ; 8 bits    ; 16 LEs        ; 8 LEs                ; 8 LEs                  ; Yes        ; |neander_top|reg_rem:u_rem|reg8:u_rem|reg1b:gen_reg8[7].bit_inst|ffd:u_ff|q ;
+; 8:1                ; 8 bits    ; 40 LEs        ; 32 LEs               ; 8 LEs                  ; No         ; |neander_top|ula:u_ula|Mux0                                                 ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+-----------------------------------------------------------------------------+
+
+
++-----------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: Top-level Entity: |neander_top ;
++----------------+-------+----------------------------------------------------+
+; Parameter Name ; Value ; Type                                               ;
++----------------+-------+----------------------------------------------------+
+; SIMULATION     ; 0     ; Signed Integer                                     ;
++----------------+-------+----------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "reg_ri:u_ri"                                                                           ;
++---------+--------+----------+-------------------------------------------------------------------------------------+
+; Port    ; Type   ; Severity ; Details                                                                             ;
++---------+--------+----------+-------------------------------------------------------------------------------------+
+; q[3..0] ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++---------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++----------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "pc:u_pc|pc_slice:bit7"                                                              ;
++------+--------+----------+-------------------------------------------------------------------------------------+
+; Port ; Type   ; Severity ; Details                                                                             ;
++------+--------+----------+-------------------------------------------------------------------------------------+
+; Cout ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++--------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "controle_top:u_controle"                                                                ;
++----------+--------+----------+-------------------------------------------------------------------------------------+
+; Port     ; Type   ; Severity ; Details                                                                             ;
++----------+--------+----------+-------------------------------------------------------------------------------------+
+; write    ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
+; goto_t0  ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
+; estado_t ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++----------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++-------------------------------+
+; Elapsed Time Per Partition    ;
++----------------+--------------+
+; Partition Name ; Elapsed Time ;
++----------------+--------------+
+; Top            ; 00:00:00     ;
++----------------+--------------+
+
+
++-------------------------------+
+; Analysis & Synthesis Messages ;
++-------------------------------+
+Info: *******************************************************************
+Info: Running Quartus II 32-bit Analysis & Synthesis
+    Info: Version 13.0.1 Build 232 06/12/2013 Service Pack 1 SJ Web Edition
+    Info: Processing started: Fri Nov 27 21:05:16 2026
+Info: Command: quartus_map --read_settings_files=on --write_settings_files=off neander_top -c neander_top
+Warning (20028): Parallel compilation is not licensed and has been disabled
+Info (12021): Found 1 design units, including 1 entities, in source file bcd_7seg.v
+    Info (12023): Found entity 1: bcd_7seg
+Info (12021): Found 1 design units, including 1 entities, in source file codificador_ula.v
+    Info (12023): Found entity 1: codificador_ula
+Info (12021): Found 1 design units, including 1 entities, in source file controle_top.v
+    Info (12023): Found entity 1: controle_top
+Info (12021): Found 1 design units, including 1 entities, in source file decod_inst.v
+    Info (12023): Found entity 1: decod_inst
+Info (12021): Found 3 design units, including 3 entities, in source file divisor_clock.v
+    Info (12023): Found entity 1: div_stage
+    Info (12023): Found entity 2: div_8stages
+    Info (12023): Found entity 3: divisor_clock
+Info (12021): Found 1 design units, including 1 entities, in source file ffd.v
+    Info (12023): Found entity 1: ffd
+Info (12021): Found 1 design units, including 1 entities, in source file memoria.v
+    Info (12023): Found entity 1: memoria
+Info (12021): Found 1 design units, including 1 entities, in source file mux2x1_8b.v
+    Info (12023): Found entity 1: mux2x1_8b
+Info (12021): Found 1 design units, including 1 entities, in source file mux_rem.v
+    Info (12023): Found entity 1: mux_rem
+Info (12021): Found 2 design units, including 2 entities, in source file pc.v
+    Info (12023): Found entity 1: pc_slice
+    Info (12023): Found entity 2: pc
+Info (12021): Found 2 design units, including 2 entities, in source file reg8.v
+    Info (12023): Found entity 1: reg1b
+    Info (12023): Found entity 2: reg8
+Info (12021): Found 1 design units, including 1 entities, in source file reg_ac.v
+    Info (12023): Found entity 1: reg_ac
+Info (12021): Found 1 design units, including 1 entities, in source file reg_flags.v
+    Info (12023): Found entity 1: reg_flags
+Info (12021): Found 1 design units, including 1 entities, in source file reg_rdm.v
+    Info (12023): Found entity 1: reg_rdm
+Info (12021): Found 1 design units, including 1 entities, in source file reg_rem.v
+    Info (12023): Found entity 1: reg_rem
+Info (12021): Found 1 design units, including 1 entities, in source file reg_ri.v
+    Info (12023): Found entity 1: reg_ri
+Info (12021): Found 1 design units, including 1 entities, in source file run_step_mode.v
+    Info (12023): Found entity 1: run_step_mode
+Info (12021): Found 1 design units, including 1 entities, in source file temporizador.v
+    Info (12023): Found entity 1: temporizador
+Info (12021): Found 1 design units, including 1 entities, in source file ula.v
+    Info (12023): Found entity 1: ula
+Info (12021): Found 1 design units, including 1 entities, in source file unidade_controle.v
+    Info (12023): Found entity 1: unidade_controle
+Warning (12125): Using design file neander_top.v, which is not specified as a design file for the current project, but contains definitions for 1 design units and 1 entities in project
+    Info (12023): Found entity 1: neander_top
+Info (12127): Elaborating entity "neander_top" for the top level hierarchy
+Info (12128): Elaborating entity "divisor_clock" for hierarchy "divisor_clock:u_divisor"
+Info (12128): Elaborating entity "div_8stages" for hierarchy "divisor_clock:u_divisor|div_8stages:b1"
+Info (12128): Elaborating entity "div_stage" for hierarchy "divisor_clock:u_divisor|div_8stages:b1|div_stage:s0"
+Info (12128): Elaborating entity "ffd" for hierarchy "divisor_clock:u_divisor|div_8stages:b1|div_stage:s0|ffd:u_ff"
+Info (12128): Elaborating entity "run_step_mode" for hierarchy "run_step_mode:u_run_step"
+Info (12128): Elaborating entity "controle_top" for hierarchy "controle_top:u_controle"
+Info (12128): Elaborating entity "temporizador" for hierarchy "controle_top:u_controle|temporizador:u_temp"
+Info (12128): Elaborating entity "decod_inst" for hierarchy "controle_top:u_controle|decod_inst:u_decod"
+Info (12128): Elaborating entity "unidade_controle" for hierarchy "controle_top:u_controle|unidade_controle:u_uc"
+Info (12128): Elaborating entity "codificador_ula" for hierarchy "controle_top:u_controle|codificador_ula:u_cod_ula"
+Info (12128): Elaborating entity "pc" for hierarchy "pc:u_pc"
+Info (12128): Elaborating entity "pc_slice" for hierarchy "pc:u_pc|pc_slice:bit0"
+Info (12128): Elaborating entity "mux2x1_8b" for hierarchy "mux2x1_8b:u_mux_rem"
+Info (12128): Elaborating entity "reg_rem" for hierarchy "reg_rem:u_rem"
+Info (12128): Elaborating entity "reg8" for hierarchy "reg_rem:u_rem|reg8:u_rem"
+Info (12128): Elaborating entity "reg1b" for hierarchy "reg_rem:u_rem|reg8:u_rem|reg1b:gen_reg8[0].bit_inst"
+Info (12128): Elaborating entity "memoria" for hierarchy "memoria:u_mem"
+Info (12128): Elaborating entity "reg_rdm" for hierarchy "reg_rdm:u_rdm"
+Info (12128): Elaborating entity "reg_ri" for hierarchy "reg_ri:u_ri"
+Info (12128): Elaborating entity "ula" for hierarchy "ula:u_ula"
+Info (12128): Elaborating entity "reg_flags" for hierarchy "reg_flags:u_flags"
+Info (12128): Elaborating entity "reg_ac" for hierarchy "reg_ac:u_ac"
+Info (12128): Elaborating entity "bcd_7seg" for hierarchy "bcd_7seg:disp_pc_alto"
+Info (13014): Ignored 4 buffer(s)
+    Info (13019): Ignored 4 SOFT buffer(s)
+Warning (19016): Clock multiplexers are found and protected
+    Warning (19017): Found clock multiplexer run_step_mode:u_run_step|u_or_out~synth
+Info (13000): Registers with preset signals will power-up high
+Info (13003): DEV_CLRn pin will set, and not reset, register with preset signal due to NOT Gate Push-Back
+Info (286030): Timing-Driven Synthesis is running
+Info (16010): Generating hard_block partition "hard_block:auto_generated_inst"
+    Info (16011): Adding 0 node(s), including 0 DDIO, 0 PLL, 0 transceiver and 0 LCELL
+Info (21057): Implemented 223 device resources after synthesis - the final resource count might be different
+    Info (21058): Implemented 4 input pins
+    Info (21059): Implemented 31 output pins
+    Info (21061): Implemented 188 logic cells
+Info: Quartus II 32-bit Analysis & Synthesis was successful. 0 errors, 4 warnings
+    Info: Peak virtual memory: 336 megabytes
+    Info: Processing ended: Fri Nov 27 21:05:17 2026
+    Info: Elapsed time: 00:00:01
+    Info: Total CPU time (on all processors): 00:00:01
+
+
